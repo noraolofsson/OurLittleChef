@@ -22,3 +22,5 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
+#Mac stuff?
+.DS_Store
