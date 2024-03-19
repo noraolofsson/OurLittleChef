@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">My Application</string>
     <string name="stepcounter">Stepcounter</string>
+    <string name="OurLittleChef">Our Little Chef</string>
 </resources>
