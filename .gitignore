@@ -15,3 +15,5 @@ captures/
 *.apk
 output.json
 
+# Idea files
+.idea/
