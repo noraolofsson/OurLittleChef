@@ -2,9 +2,12 @@ package com.example.myapplication;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import android.util.Log;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -26,6 +29,8 @@ public class TheGame extends AppCompatActivity {
     private static final String CLIENT_ID = "OurLittleChef";
     private MqttAndroidClient androidMqttClient;
     private IMqttToken token;
+
+    private Button goback;
     final String sub_topic = "mamn01/LOKI/arduino";
     final String pub_topic = "mamn01/LOKI/android";
     private TextView ardMessage;
@@ -39,9 +44,19 @@ public class TheGame extends AppCompatActivity {
         connect();
         Log.d("mqtt", "got past the connect");
 
+        goback = findViewById(R.id.goback);
+
+        goback.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent= new Intent(TheGame.this, MainActivity.class);
+                startActivity(intent);
+            }
+        });
+
         layout = findViewById(R.id.rootLayout);
         ardMessage = findViewById(R.id.ardText);
-        descMessage = findViewById(R.id.desc);
+        //descMessage = findViewById(R.id.desc);
 
          androidMqttClient.setCallback(new MqttCallback() {
         @Override
