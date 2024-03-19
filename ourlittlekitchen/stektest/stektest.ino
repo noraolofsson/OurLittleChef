@@ -30,16 +30,25 @@
   #include <WiFiS3.h>
 #endif
 
-#include "arduino_secrets.h"
+//#include "arduino_secrets.h" denna hittades inte när jag kör koden så jag lägger in det manuelltyy
 ///////please enter your sensitive data in the Secret tab/arduino_secrets.h
-char ssid[] = SECRET_SSID;    // your network SSID (name)
-char pass[] = SECRET_PASS;    // your network password (use for WPA, or use as key for WEP)
+
+//char ssid[] = SECRET_SSID;    // your network SSID (name)
+//char pass[] = SECRET_PASS; 
+//När detta fungerar så kan vi ta bort raderna nedan
+char ssid[] = "VR-Lab";    // your network SSID (name)
+char pass[] = "wifivrlab1";    // your network password (use for WPA, or use as key for WEP)
 
 // To connect with SSL/TLS:
 // 1) Change WiFiClient to WiFiSSLClient.
 // 2) Change port value from 1883 to 8883.
 // 3) Change broker value to a server with a known SSL/TLS root certificate 
 //    flashed in the WiFi module.
+
+#define LED_GREEN   11
+#define LED_RED     10
+#define JOYSTICK_X  A0
+#define JOYSTICK_Y  A1
 
 WiFiClient wifiClient;
 MqttClient mqttClient(wifiClient);
@@ -55,12 +64,11 @@ unsigned long previousMillis = 0;
 
 
 //------------- OUR CONSTANTS ------------
-const int button = A0;  // the number of the pushbutton pin
-const int led = 11; 
-bool cupRemoved = false;
+const int yAccs = A0;  // the number of the yAccs pin
+const int xAccs = A1;  // the number of the xAccs pin
+const int yled = 11; 
+const int xled = 10; 
 //byte buttonState = digitalRead(button);  // variable for reading the pushbutton status (LOW = pressed)
-
-
 
 void setup() {
   //Initialize serial and wait for port to open:
@@ -79,69 +87,17 @@ void setup() {
   }
 
   Serial.println("You're connected to the network");
-  Serial.println();
 
-  // You can provide a unique client ID, if not set the library uses Arduino-millis()
-  // Each client must have a unique client ID
-  // mqttClient.setId("clientId");
-
-  // You can provide a username and password for authentication
-  // mqttClient.setUsernamePassword("username", "password");
-
-  // By default the library connects with the "clean session" flag set,
-  // you can disable this behaviour by using
-  // mqttClient.setCleanSession(false);
-
-  // set a will message, used by the broker when the connection dies unexpectedly
-  // you must know the size of the message beforehand, and it must be set before connecting
-  String willPayload = "oh no!";
-  bool willRetain = true;
-  int willQos = 1;
-
-  mqttClient.beginWill(willTopic, willPayload.length(), willRetain, willQos);
-  mqttClient.print(willPayload);
-  mqttClient.endWill();
-
-  Serial.print("Attempting to connect to the MQTT broker: ");
-  Serial.println(broker);
-
-  if (!mqttClient.connect(broker, port)) {
-    Serial.print("MQTT connection failed! Error code = ");
-    Serial.println(mqttClient.connectError());
-
-    while (1);
-  }
-
-  Serial.println("You're connected to the MQTT broker!");
-  Serial.println();
-
-  // set the message receive callback
-  mqttClient.onMessage(onMqttMessage);
-
-  Serial.print("Subscribing to topic: ");
-  Serial.println(inTopic);
-  Serial.println();
-
-  // subscribe to a topic
-  // the second parameter sets the QoS of the subscription,
-  // the the library supports subscribing at QoS 0, 1, or 2
-  int subscribeQos = 1;
-
-  mqttClient.subscribe(inTopic, subscribeQos);
-
-  // topics can be unsubscribed using:
-  // mqttClient.unsubscribe(inTopic);
-
-  Serial.print("Waiting for messages on topic: ");
-  Serial.println(inTopic);
-  Serial.println();
 
   //--------------------OUR PART
 
   //attachInterrupt(digitalToInterrupt(button), makeCoffee, LOW)
   Serial.begin(9600);
-  pinMode(button, INPUT);
-  pinMode(led, OUTPUT);
+  pinMode(yAccs, INPUT);
+  pinMode(xAccs, INPUT);
+  pinMode(yled, OUTPUT);
+  pinMode(xled, OUTPUT);
+  Serial.println("we gucci");
   
 }
 
@@ -152,81 +108,36 @@ bool dup = false;
 String payload;
 
 void loop() {
-  // call poll() regularly to allow the library to receive MQTT messages and
-  // send MQTT keep alives which avoids being disconnected by the broker
-  mqttClient.poll();
-
   // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
   // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more info
-  unsigned long currentMillis = millis();
 
-    if (digitalRead(button) == HIGH) {
-            payload = "start";
-      Serial.print("Sending message to topic: ");
-      Serial.println(outTopic);
-      Serial.println(payload);
-      mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-      mqttClient.print(payload);
-      mqttClient.endMessage();
-      Serial.println();
-      makeCoffee();
-      delay(4000);
-      reset();
-    }
-    /*if (cupRemoved) {
-      reset();
-    }*/
+  int y = analogRead(yAccs);
+  int x = analogRead(xAccs);
+  String dispX = "X value is: ";
+  String dispY = "Y value is: ";
+  Serial.println(dispX + x);
+  Serial.println(dispY + y);
 
-    // send message, the Print interface can be used to set the message contents
-    // in this case we know the size ahead of time, so the message payload can be streamed
-
-
-
-}
-
-void onMqttMessage(int messageSize) {
-  // we received a message, print out the topic and contents
-  Serial.print("Received a message with topic '");
-  Serial.print(mqttClient.messageTopic());
-  Serial.print("', duplicate = ");
-  Serial.print(mqttClient.messageDup() ? "true" : "false");
-  Serial.print(", QoS = ");
-  Serial.print(mqttClient.messageQoS());
-  Serial.print(", retained = ");
-  Serial.print(mqttClient.messageRetain() ? "true" : "false");
-  Serial.print("', length ");
-  Serial.print(messageSize);
-  Serial.println(" bytes:");
-
-  // use the Stream interface to print the contents
-  while (mqttClient.available()) {
-    Serial.print((char)mqttClient.read());
+  if(analogRead(xAccs) > 600){
+    //Serial.println("x is high. It is: " + xAccs);
+    digitalWrite(LED_GREEN, HIGH);
+  } else {
+    digitalWrite(LED_GREEN, LOW);
   }
-  Serial.println();
 
-  Serial.println();
-}
-
-
-
-void makeCoffee() {
-  blinkingLED(5, 600);
-  litLED(2000);
-}
-
-void blinkingLED(int numTimes, int duration) {
-  for (int i = 0; i < numTimes; i++) {
-    digitalWrite(led, HIGH);  // turn the LED on (HIGH is the voltage level)
-    delay(duration / 2);                      // wait for a second
-    digitalWrite(led, LOW);   // turn the LED off by making the voltage LOW
-    delay(duration / 2);                      // wait for a second
+  if(analogRead(yAccs) > 600){
+    Serial.println("y is high. It is: " + yAccs);
+    digitalWrite(LED_RED, HIGH);
+  } else {
+    digitalWrite(LED_RED, LOW);
   }
+
+  /*if (cupRemoved) {
+    reset();
+  }*/
+
+  // send message, the Print interface can be used to set the message contents
+  // in this case we know the size ahead of time, so the message payload can be streamed
+
 }
 
-void litLED(int duration) {
-  digitalWrite(led, HIGH);
-}
-
-void reset() {
-  digitalWrite(led, LOW);
-}
