@@ -47,8 +47,8 @@ MqttClient mqttClient(wifiClient);
 const char broker[]    = "broker.hivemq.com";
 int        port        = 1883;
 const char willTopic[] = "arduino/will";
-const char inTopic[]   = "mamn01/HelloTangibleGang/androidSensor";
-const char outTopic[]  = "mamn01/HelloTangibleGang/arduinoSensor";
+const char inTopic[]   = "mamn01/LOKI/android";
+const char outTopic[]  = "mamn01/LOKI/arduino";
 
 const long interval = 10000;
 unsigned long previousMillis = 0;
