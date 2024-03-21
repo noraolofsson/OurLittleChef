@@ -66,16 +66,31 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.952" />
+        app:layout_constraintVertical_bias="1.0" />
 
     <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="597dp"
-        android:layout_height="1100dp"
+        android:id="@+id/stekpanna"
+        android:layout_width="508dp"
+        android:layout_height="581dp"
         android:layout_centerInParent="true"
-        android:src="@mipmap/stekpanna"
-        tools:layout_editor_absoluteX="-185dp"
-        tools:layout_editor_absoluteY="-297dp" />
+        android:src="@mipmap/stekpanna_foreground"
+        app:layout_constraintBottom_toTopOf="@+id/goback"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.384"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
 
-
+    <ImageView
+        android:id="@+id/spatel"
+        android:layout_width="210dp"
+        android:layout_height="408dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/spatel_front"
+        app:layout_constraintBottom_toTopOf="@+id/goback"
+        app:layout_constraintEnd_toEndOf="@+id/stekpanna"
+        app:layout_constraintHorizontal_bias="0.865"
+        app:layout_constraintStart_toStartOf="@+id/stekpanna"
+        app:layout_constraintTop_toTopOf="@+id/stekpanna"
+        app:layout_constraintVertical_bias="0.614" />
 </androidx.constraintlayout.widget.ConstraintLayout>
