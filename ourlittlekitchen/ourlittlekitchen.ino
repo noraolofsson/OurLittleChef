@@ -30,10 +30,21 @@
   #include <WiFiS3.h>
 #endif
 
-#include "arduino_secrets.h"
+//------------- OUR CONSTANTS ------------
+
+#define LED_X   11
+#define LED_Y   10
+#define Y_ACCS  A0
+#define X_ACCS  A1
+
+//#include "arduino_secrets.h" denna hittades inte när jag kör koden så jag lägger in det manuelltyy
 ///////please enter your sensitive data in the Secret tab/arduino_secrets.h
-char ssid[] = SECRET_SSID;    // your network SSID (name)
-char pass[] = SECRET_PASS;    // your network password (use for WPA, or use as key for WEP)
+
+//char ssid[] = SECRET_SSID;    // your network SSID (name)
+//char pass[] = SECRET_PASS; 
+//När detta fungerar så kan vi ta bort raderna nedan
+char ssid[] = "VR-Lab";    // your network SSID (name)
+char pass[] = "wifivrlab1";    // your network password (use for WPA, or use as key for WEP)
 
 // To connect with SSL/TLS:
 // 1) Change WiFiClient to WiFiSSLClient.
@@ -54,12 +65,10 @@ const long interval = 10000;
 unsigned long previousMillis = 0;
 
 
-//------------- OUR CONSTANTS ------------
-const int button = A0;  // the number of the pushbutton pin
-const int led = 11; 
-bool cupRemoved = false;
-//byte buttonState = digitalRead(button);  // variable for reading the pushbutton status (LOW = pressed)
-
+//Keeps track of x or y was the last sensor to go over a threshold
+int lastLed = 0;
+//Logic being that moving in a circle would create force in x axis then y then x again and so on.
+int ledSwapsInARow = 0;
 
 
 void setup() {
@@ -140,9 +149,11 @@ void setup() {
 
   //attachInterrupt(digitalToInterrupt(button), makeCoffee, LOW)
   Serial.begin(9600);
-  pinMode(button, INPUT);
-  pinMode(led, OUTPUT);
-  
+  pinMode(Y_ACCS, INPUT);
+  pinMode(X_ACCS, INPUT);
+  pinMode(LED_X, OUTPUT);
+  pinMode(LED_Y, OUTPUT);
+  Serial.println("we gucci");
 }
 
 bool retained = false;
@@ -157,30 +168,62 @@ void loop() {
   mqttClient.poll();
 
   // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
-  // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more info
-  unsigned long currentMillis = millis();
+  // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
 
-    if (digitalRead(button) == HIGH) {
-            payload = "start";
-      Serial.print("Sending message to topic: ");
-      Serial.println(outTopic);
-      Serial.println(payload);
-      mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-      mqttClient.print(payload);
-      mqttClient.endMessage();
-      Serial.println();
-      makeCoffee();
-      delay(4000);
-      reset();
+  int y = analogRead(Y_ACCS);
+  int x = analogRead(X_ACCS);
+  int total = x + y;
+
+  //If x movement is detected
+  if(x > 600){
+    //Serial.println("x is high. It is: " + xAccs);
+    digitalWrite(LED_X, HIGH);
+    payload = "x movement";
+    Serial.print("Sending message to topic: ");
+    Serial.println(outTopic);
+    Serial.println(payload);
+    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
+    mqttClient.print(payload);
+    mqttClient.endMessage();
+    if (lastLed == 10){
+      ledSwapsInARow++;
+    } else {
+      ledSwapsInARow = 0;
     }
-    /*if (cupRemoved) {
-      reset();
-    }*/
+    lastLed = 11;
+  } else {
+    digitalWrite(LED_X, LOW);
+  }
 
-    // send message, the Print interface can be used to set the message contents
-    // in this case we know the size ahead of time, so the message payload can be streamed
+  //If y movement is detected
+  if(y > 600){
+    digitalWrite(LED_Y, HIGH);
+    payload = "y movement";
+    Serial.print("Sending message to topic: ");
+    Serial.println(outTopic);
+    Serial.println(payload);
+    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
+    mqttClient.print(payload);
+    mqttClient.endMessage();  
+    if (lastLed == 11){
+      ledSwapsInARow++;
+    } else {
+      ledSwapsInARow = 0;
+    }
+    lastLed = 10;  
+  } else {
+    digitalWrite(LED_Y, LOW);
+  }
 
-
+  if (ledSwapsInARow > 8 && total < 1200 && total > 900){
+    payload = "circular movement";
+    Serial.print("Sending message to topic: ");
+    Serial.println(outTopic);
+    Serial.println(payload);
+    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
+    mqttClient.print(payload);
+    mqttClient.endMessage();  
+  }
 
 }
 
@@ -203,30 +246,7 @@ void onMqttMessage(int messageSize) {
     Serial.print((char)mqttClient.read());
   }
   Serial.println();
-
-  Serial.println();
 }
 
 
 
-void makeCoffee() {
-  blinkingLED(5, 600);
-  litLED(2000);
-}
-
-void blinkingLED(int numTimes, int duration) {
-  for (int i = 0; i < numTimes; i++) {
-    digitalWrite(led, HIGH);  // turn the LED on (HIGH is the voltage level)
-    delay(duration / 2);                      // wait for a second
-    digitalWrite(led, LOW);   // turn the LED off by making the voltage LOW
-    delay(duration / 2);                      // wait for a second
-  }
-}
-
-void litLED(int duration) {
-  digitalWrite(led, HIGH);
-}
-
-void reset() {
-  digitalWrite(led, LOW);
-}
