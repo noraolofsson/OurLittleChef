@@ -70,8 +70,8 @@
 
     <ImageView
         android:id="@+id/stekpanna"
-        android:layout_width="508dp"
-        android:layout_height="581dp"
+        android:layout_width="493dp"
+        android:layout_height="480dp"
         android:layout_centerInParent="true"
         android:src="@mipmap/stekpanna_foreground"
         app:layout_constraintBottom_toTopOf="@+id/goback"
@@ -93,4 +93,32 @@
         app:layout_constraintStart_toStartOf="@+id/stekpanna"
         app:layout_constraintTop_toTopOf="@+id/stekpanna"
         app:layout_constraintVertical_bias="0.751" />
+
+    <ImageView
+        android:id="@+id/pale_pancake"
+        android:layout_width="218dp"
+        android:layout_height="227dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/pale_pancake_foreground"
+        app:layout_constraintBottom_toBottomOf="@+id/stekpanna"
+        app:layout_constraintEnd_toEndOf="@+id/stekpanna"
+        app:layout_constraintHorizontal_bias="0.52"
+        app:layout_constraintStart_toStartOf="@+id/stekpanna"
+        app:layout_constraintTop_toTopOf="@+id/stekpanna"
+        app:layout_constraintVertical_bias="0.323"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/startCookingButton"
+        android:layout_width="219dp"
+        android:layout_height="90dp"
+        android:layout_centerInParent="true"
+        android:text="Start Cooking"
+        app:layout_constraintBottom_toTopOf="@+id/stekpanna"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.454"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.693" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

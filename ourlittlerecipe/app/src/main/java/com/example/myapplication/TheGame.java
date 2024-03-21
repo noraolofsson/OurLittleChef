@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.media.Image;
 import android.os.Bundle;
 
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -37,6 +38,7 @@ public class TheGame extends AppCompatActivity {
     final String pub_topic = "mamn01/LOKI/android";
     private TextView ardMessage;
 
+    private Button startCookingButton;
     private ImageView spatel;
     private TextView descMessage;
     private ConstraintLayout layout;
@@ -74,6 +76,32 @@ public class TheGame extends AppCompatActivity {
                                 .start();
                     })
                     .start();
+        });
+
+        Button startCookingButton = findViewById(R.id.startCookingButton);
+        ImageView imageDisplay = findViewById(R.id.pale_pancake);
+
+        startCookingButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                imageDisplay.setVisibility(View.VISIBLE);
+                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        // Change the image to the pancake image after a delay
+                        imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                // Change the image to the pancake image after a delay
+                                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
+                            }
+                        }, 5000);
+                    }
+                }, 5000);
+
+            }
         });
 
         layout = findViewById(R.id.rootLayout);
