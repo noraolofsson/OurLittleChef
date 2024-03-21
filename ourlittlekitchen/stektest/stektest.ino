@@ -132,12 +132,5 @@ void loop() {
     digitalWrite(LED_RED, LOW);
   }
 
-  /*if (cupRemoved) {
-    reset();
-  }*/
-
-  // send message, the Print interface can be used to set the message contents
-  // in this case we know the size ahead of time, so the message payload can be streamed
-
 }
 
