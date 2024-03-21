@@ -74,8 +74,10 @@
         android:layout_height="1100dp"
         android:layout_centerInParent="true"
         android:src="@mipmap/stekpanna"
-        tools:layout_editor_absoluteX="-185dp"
-        tools:layout_editor_absoluteY="-297dp" />
+        app:layout_constraintBottom_toTopOf="@+id/goback"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
