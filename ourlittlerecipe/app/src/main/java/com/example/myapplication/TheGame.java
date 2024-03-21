@@ -3,11 +3,13 @@ package com.example.myapplication;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.media.Image;
 import android.os.Bundle;
 
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -34,6 +36,8 @@ public class TheGame extends AppCompatActivity {
     final String sub_topic = "mamn01/LOKI/arduino";
     final String pub_topic = "mamn01/LOKI/android";
     private TextView ardMessage;
+
+    private ImageView spatel;
     private TextView descMessage;
     private ConstraintLayout layout;
     @Override
@@ -46,12 +50,30 @@ public class TheGame extends AppCompatActivity {
 
         goback = findViewById(R.id.goback);
 
+        spatel = findViewById(R.id.spatel);
+
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent= new Intent(TheGame.this, MainActivity.class);
                 startActivity(intent);
             }
+        });
+
+        spatel.setOnClickListener(view -> {
+            float originalY = spatel.getY(); // Get the original X position
+            float moveDistance = 200f; // Set the distance to move
+            spatel.animate()
+                    .translationYBy(-moveDistance) // Move to the left
+                    .setDuration(500) // Duration for one half of the movement
+                    .withEndAction(() -> {
+                        // Move back to the original position after the first half of the animation
+                        spatel.animate()
+                                .translationYBy(moveDistance) // Move to the right (back to original position)
+                                .setDuration(500) // Duration for the second half of the movement
+                                .start();
+                    })
+                    .start();
         });
 
         layout = findViewById(R.id.rootLayout);
@@ -64,11 +86,13 @@ public class TheGame extends AppCompatActivity {
         }
         @Override
         public void messageArrived(String topic, MqttMessage message) throws Exception {
-            Log.d("mqtt", "message recived about: " + topic + " it said: " + new String(message.getPayload()).toLowerCase());
+            Log.d("mqtt", "message received about: " + topic + " it said: " + new String(message.getPayload()).toLowerCase());
             String fromArd = new String(message.getPayload()).toLowerCase();
             ardMessage.setText(fromArd);
+
         }
-        @Override
+
+             @Override
         public void deliveryComplete(IMqttDeliveryToken token) {
         }
         });
