@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.media.Image;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 
 import android.os.Handler;
@@ -60,6 +61,7 @@ public class TheGame extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent= new Intent(TheGame.this, MainActivity.class);
                 startActivity(intent);
+
             }
         });
 
@@ -89,6 +91,9 @@ public class TheGame extends AppCompatActivity {
                 pancakeStage = 1; // Set game to start at the first stage
                 imageDisplay.setVisibility(View.VISIBLE);
                 imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+                playSound();
+                //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
+                //mediaPlayer.start();
             }
         });
 
@@ -216,6 +221,12 @@ public class TheGame extends AppCompatActivity {
             e.printStackTrace();
         }
     }
+
+    public void playSound() {
+        final MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
+        mediaPlayer.start();
+    }
+
 
     public void subscribe(String topic) {
         try {
