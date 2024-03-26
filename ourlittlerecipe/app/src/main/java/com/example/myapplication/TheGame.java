@@ -3,8 +3,10 @@ package com.example.myapplication;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.media.AudioManager;
 import android.media.Image;
 import android.media.MediaPlayer;
+import android.media.SoundPool;
 import android.os.Bundle;
 
 import android.os.Handler;
@@ -46,6 +48,9 @@ public class TheGame extends AppCompatActivity {
     private ConstraintLayout layout;
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
+    private SoundPool soundPool;
+    int soundId;
+    private AudioManager audioManager;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("mqtt", "started the new activitiy");
@@ -58,11 +63,17 @@ public class TheGame extends AppCompatActivity {
 
         spatel = findViewById(R.id.spatel);
 
+        soundPool = new SoundPool.Builder().setMaxStreams(1).build();
+        audioManager = (AudioManager) getSystemService(this.AUDIO_SERVICE);
+        soundId = soundPool.load(this, R.raw.cookingsound, 1);
+
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent= new Intent(TheGame.this, MainActivity.class);
                 startActivity(intent);
+                soundPool.stop(soundId);
+
 
             }
         });
@@ -93,7 +104,8 @@ public class TheGame extends AppCompatActivity {
                 pancakeStage = 1;
                 imageDisplay.setVisibility(View.VISIBLE);
                 imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-                playSound();
+                float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                soundPool.play(soundId, volume, volume, 1, 0, 1f);
                 lastFlipTime = System.currentTimeMillis();
                 //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
                 //mediaPlayer.start();
@@ -223,11 +235,6 @@ public class TheGame extends AppCompatActivity {
         }
     }
 
-    public void playSound() {
-        final MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
-        mediaPlayer.start();
-    }
-
 
     public void subscribe(String topic) {
         try {
@@ -241,6 +248,7 @@ public class TheGame extends AppCompatActivity {
     protected void onDestroy() {
         disconnect();
         super.onDestroy();
+        soundPool.release();
 
     }
     public void disconnect() {
