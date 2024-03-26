@@ -73,6 +73,7 @@ public class TheGame extends AppCompatActivity {
                 Intent intent= new Intent(TheGame.this, MainActivity.class);
                 startActivity(intent);
                 soundPool.stop(soundId);
+                soundPool.release();
 
 
             }
