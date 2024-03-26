@@ -42,6 +42,7 @@ public class TheGame extends AppCompatActivity {
     private ImageView spatel;
     private TextView descMessage;
     private ConstraintLayout layout;
+    private int pancakeStage = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("mqtt", "started the new activitiy");
@@ -62,7 +63,7 @@ public class TheGame extends AppCompatActivity {
             }
         });
 
-        spatel.setOnClickListener(view -> {
+        /*spatel.setOnClickListener(view -> {
             float originalY = spatel.getY(); // Get the original X position
             float moveDistance = 200f; // Set the distance to move
             spatel.animate()
@@ -76,12 +77,61 @@ public class TheGame extends AppCompatActivity {
                                 .start();
                     })
                     .start();
-        });
+        });*/
 
         Button startCookingButton = findViewById(R.id.startCookingButton);
         ImageView imageDisplay = findViewById(R.id.pale_pancake);
 
         startCookingButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Only show the initial pancake stage when the game starts
+                pancakeStage = 1; // Set game to start at the first stage
+                imageDisplay.setVisibility(View.VISIBLE);
+                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+            }
+        });
+
+        ImageView spatel = findViewById(R.id.spatel);
+        spatel.setOnClickListener(view -> {
+            float originalY = spatel.getY(); // Get the original Y position
+            float moveDistance = 200f; // Set the distance to move
+
+            // Animation for spatula movement
+            spatel.animate()
+                    .translationYBy(-moveDistance) // Move up
+                    .setDuration(500) // Duration for one half of the movement
+                    .withEndAction(() -> {
+                        // Move back to the original position after the first half of the animation
+                        spatel.animate()
+                                .translationYBy(moveDistance) // Move down (back to original position)
+                                .setDuration(500) // Duration for the second half of the movement
+                                .withEndAction(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        // Change the pancake image based on the stage after spatula movement
+                                        switch (pancakeStage) {
+                                            case 1:
+                                                imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
+                                                pancakeStage++;
+                                                break;
+                                            case 2:
+                                                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
+                                                pancakeStage++;
+                                                break;
+                                            default:
+                                                // Optional: Do something when the game is over or reset
+                                                break;
+                                        }
+                                    }
+                                })
+                                .start();
+                    })
+                    .start();
+        });
+
+
+        /*startCookingButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 imageDisplay.setVisibility(View.VISIBLE);
@@ -102,7 +152,7 @@ public class TheGame extends AppCompatActivity {
                 }, 5000);
 
             }
-        });
+        });*/
 
         layout = findViewById(R.id.rootLayout);
         ardMessage = findViewById(R.id.ardText);
