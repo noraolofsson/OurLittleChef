@@ -13,6 +13,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 import org.eclipse.paho.android.service.MqttAndroidClient;
@@ -44,6 +45,7 @@ public class TheGame extends AppCompatActivity {
     private TextView descMessage;
     private ConstraintLayout layout;
     private int pancakeStage = 0;
+    private long lastFlipTime = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("mqtt", "started the new activitiy");
@@ -87,11 +89,12 @@ public class TheGame extends AppCompatActivity {
         startCookingButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Only show the initial pancake stage when the game starts
-                pancakeStage = 1; // Set game to start at the first stage
+
+                pancakeStage = 1;
                 imageDisplay.setVisibility(View.VISIBLE);
                 imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
                 playSound();
+                lastFlipTime = System.currentTimeMillis();
                 //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
                 //mediaPlayer.start();
             }
@@ -99,40 +102,38 @@ public class TheGame extends AppCompatActivity {
 
         ImageView spatel = findViewById(R.id.spatel);
         spatel.setOnClickListener(view -> {
-            float originalY = spatel.getY(); // Get the original Y position
-            float moveDistance = 200f; // Set the distance to move
+            long currentTime = System.currentTimeMillis();
+            if ((currentTime - lastFlipTime) < 10000) {
 
-            // Animation for spatula movement
-            spatel.animate()
-                    .translationYBy(-moveDistance) // Move up
-                    .setDuration(500) // Duration for one half of the movement
-                    .withEndAction(() -> {
-                        // Move back to the original position after the first half of the animation
-                        spatel.animate()
-                                .translationYBy(moveDistance) // Move down (back to original position)
-                                .setDuration(500) // Duration for the second half of the movement
+                Toast.makeText(TheGame.this, "The pancake is not ready to be flipped", Toast.LENGTH_SHORT).show();
+            } else {
+
+                float moveDistance = 200f;
+                spatel.animate()
+                        .translationYBy(-moveDistance)
+                        .setDuration(500)
+                        .withEndAction(() -> spatel.animate()
+                                .translationYBy(moveDistance)
+                                .setDuration(500)
                                 .withEndAction(new Runnable() {
                                     @Override
                                     public void run() {
-                                        // Change the pancake image based on the stage after spatula movement
+
                                         switch (pancakeStage) {
                                             case 1:
                                                 imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
-                                                pancakeStage++;
                                                 break;
                                             case 2:
                                                 imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
-                                                pancakeStage++;
-                                                break;
-                                            default:
-                                                // Optional: Do something when the game is over or reset
                                                 break;
                                         }
+                                        if (pancakeStage < 3) {
+                                            pancakeStage++;
+                                        }
+                                        lastFlipTime = System.currentTimeMillis();
                                     }
-                                })
-                                .start();
-                    })
-                    .start();
+                                }).start()).start();
+            }
         });
 
 
