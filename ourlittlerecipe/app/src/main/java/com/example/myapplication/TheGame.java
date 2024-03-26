@@ -114,40 +114,8 @@ public class TheGame extends AppCompatActivity {
 
         ImageView spatel = findViewById(R.id.spatel);
         spatel.setOnClickListener(view -> {
-            long currentTime = System.currentTimeMillis();
-            if ((currentTime - lastFlipTime) < 10000) {
-
-                Toast.makeText(TheGame.this, "The pancake is not ready to be flipped", Toast.LENGTH_SHORT).show();
-            } else {
-
-                float moveDistance = 200f;
-                spatel.animate()
-                        .translationYBy(-moveDistance)
-                        .setDuration(500)
-                        .withEndAction(() -> spatel.animate()
-                                .translationYBy(moveDistance)
-                                .setDuration(500)
-                                .withEndAction(new Runnable() {
-                                    @Override
-                                    public void run() {
-
-                                        switch (pancakeStage) {
-                                            case 1:
-                                                imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
-                                                break;
-                                            case 2:
-                                                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
-                                                break;
-                                        }
-                                        if (pancakeStage < 3) {
-                                            pancakeStage++;
-                                        }
-                                        lastFlipTime = System.currentTimeMillis();
-                                    }
-                                }).start()).start();
-            }
+            startCooking(imageDisplay);
         });
-
 
         /*startCookingButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -185,7 +153,7 @@ public class TheGame extends AppCompatActivity {
             Log.d("mqtt", "message received about: " + topic + " it said: " + new String(message.getPayload()).toLowerCase());
             String fromArd = new String(message.getPayload()).toLowerCase();
             ardMessage.setText(fromArd);
-
+            startCooking(imageDisplay);
         }
 
              @Override
@@ -256,6 +224,41 @@ public class TheGame extends AppCompatActivity {
             androidMqttClient.disconnect();
         } catch (MqttException e) {
             e.printStackTrace();
+        }
+    }
+
+    public void startCooking(ImageView imageDisplay) {
+        long currentTime = System.currentTimeMillis();
+        if ((currentTime - lastFlipTime) < 10000) {
+
+            Toast.makeText(TheGame.this, "The pancake is not ready to be flipped", Toast.LENGTH_SHORT).show();
+        } else {
+
+            float moveDistance = 200f;
+            spatel.animate()
+                    .translationYBy(-moveDistance)
+                    .setDuration(500)
+                    .withEndAction(() -> spatel.animate()
+                            .translationYBy(moveDistance)
+                            .setDuration(500)
+                            .withEndAction(new Runnable() {
+                                @Override
+                                public void run() {
+
+                                    switch (pancakeStage) {
+                                        case 1:
+                                            imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
+                                            break;
+                                        case 2:
+                                            imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
+                                            break;
+                                    }
+                                    if (pancakeStage < 3) {
+                                        pancakeStage++;
+                                    }
+                                    lastFlipTime = System.currentTimeMillis();
+                                }
+                            }).start()).start();
         }
     }
 
