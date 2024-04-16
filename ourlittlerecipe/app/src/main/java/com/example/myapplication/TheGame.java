@@ -106,7 +106,7 @@ public class TheGame extends AppCompatActivity {
                 imageDisplay.setVisibility(View.VISIBLE);
                 imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
                 float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-                soundPool.play(soundId, volume, volume, 1, 0, 1f);
+                soundPool.play(soundId, volume, volume, 1, 100, 1f);
                 lastFlipTime = System.currentTimeMillis();
                 //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
                 //mediaPlayer.start();
