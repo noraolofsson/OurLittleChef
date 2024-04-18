@@ -66,9 +66,9 @@ unsigned long previousMillis = 0;
 
 
 //Keeps track of x or y was the last sensor to go over a threshold
-int lastLed = 0;
+int previouslyForward = 0;
 //Logic being that moving in a circle would create force in x axis then y then x again and so on.
-int ledSwapsInARow = 0;
+int count = 0;
 
 
 void setup() {
@@ -162,6 +162,8 @@ bool dup = false;
 
 String payload;
 
+int timestamp = millis();
+
 void loop() {
   // call poll() regularly to allow the library to receive MQTT messages and
   // send MQTT keep alives which avoids being disconnected by the broker
@@ -174,6 +176,50 @@ void loop() {
   int x = analogRead(X_ACCS);
   int total = x + y;
 
+  //If x movement is detected
+  if(x > 550){
+    //Serial.println("x is high. It is: " + xAccs);
+    digitalWrite(LED_Y, LOW);
+    digitalWrite(LED_X, HIGH);
+    if (millis() - timestamp < 1000){
+      if (previouslyForward == 0) {
+        count = count + 1;
+      }
+    } else {
+      count = 0;
+    }
+    previouslyForward = 1;
+    timestamp = millis();
+  }
+
+  if(x < 450){
+    //Serial.println("x is high. It is: " + xAccs);
+    digitalWrite(LED_X, LOW);
+    if (millis() - timestamp < 1000){
+      if (previouslyForward == 1){
+      count = count + 1;
+      } 
+    } else {
+      count = 0;
+    }
+    previouslyForward = 0;
+    timestamp = millis();
+  } 
+
+  if (count > 4) {
+    payload = "they do be cookin tho";
+    digitalWrite(LED_Y, HIGH);
+    Serial.print("Sending message to topic: ");
+    Serial.println(outTopic);
+    Serial.println(payload);
+    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
+    mqttClient.print(payload);
+    mqttClient.endMessage();
+    count = 0;
+  }
+
+
+/*
   //If x movement is detected
   if(x > 600){
     //Serial.println("x is high. It is: " + xAccs);
@@ -224,8 +270,10 @@ void loop() {
     mqttClient.print(payload);
     mqttClient.endMessage();  
   }
+*/
 
 }
+
 
 void onMqttMessage(int messageSize) {
   // we received a message, print out the topic and contents
