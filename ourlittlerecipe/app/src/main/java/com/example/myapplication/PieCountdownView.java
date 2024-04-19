@@ -49,11 +49,11 @@ public class PieCountdownView extends View {
         }
 
         float angleStep = 360.0f / slices;
-        float gap = 2.0f; // Small gap between slices to distinguish them
+        float gap = 2.0f; 
 
         for (int i = 0; i < currentSlice; i++) {
             float startAngle = i * angleStep + gap;
-            float sweepAngle = angleStep - gap * 2; // Reduce sweep to add gap on both sides
+            float sweepAngle = angleStep - gap * 2;
             canvas.drawArc(oval, startAngle, sweepAngle, true, paint);
         }
     }
@@ -61,7 +61,7 @@ public class PieCountdownView extends View {
     public void setCurrentSlice(int slice) {
         if (slice >= 0 && slice <= slices) {
             this.currentSlice = slice;
-            invalidate();  // Force the view to redraw
+            invalidate();
         }
     }
 }
