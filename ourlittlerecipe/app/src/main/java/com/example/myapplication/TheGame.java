@@ -39,6 +39,7 @@ public class TheGame extends AppCompatActivity {
     private IMqttToken token;
 
     private Button goback;
+    private CountDownTimer countdownTimer;
 
     private PieCountdownView pieCountdownView;
 
@@ -280,43 +281,76 @@ public class TheGame extends AppCompatActivity {
         long currentTime = System.currentTimeMillis();
         if ((currentTime - lastFlipTime) < 10000) {
 
-            MediaPlayer mediaPlayer2 = MediaPlayer.create(TheGame.this, R.raw.notready);
-            mediaPlayer2.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-                @Override
-                public void onCompletion(MediaPlayer mp) {
-                    mp.release(); // Release the media player resources once the sound has finished playing
-                }
-            });
-            mediaPlayer2.start(); // Start playing the sound
+            if (mediaPlayer2 == null || !mediaPlayer2.isPlaying()) {
+                mediaPlayer2 = MediaPlayer.create(TheGame.this, R.raw.notready);
+                mediaPlayer2.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                    @Override
+                    public void onCompletion(MediaPlayer mp) {
+                        mp.release();
+                    }
+                });
+                mediaPlayer2.start();
+            }
             Toast.makeText(TheGame.this, "The pancake is not ready to be flipped", Toast.LENGTH_SHORT).show();
-
         } else {
 
-            float moveDistance = 200f;
-            spatel.animate()
-                    .translationYBy(-moveDistance)
-                    .setDuration(500)
-                    .withEndAction(() -> spatel.animate()
-                            .translationYBy(moveDistance)
-                            .setDuration(500)
-                            .withEndAction(new Runnable() {
-                                @Override
-                                public void run() {
+            if (countdownTimer != null) {
+                countdownTimer.cancel();
+            }
+            countdownTimer = new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
+                int count = 1;
 
-                                    switch (pancakeStage) {
-                                        case 1:
-                                            imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
-                                            break;
-                                        case 2:
-                                            imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
-                                            break;
-                                    }
-                                    if (pancakeStage < 3) {
-                                        pancakeStage++;
-                                    }
-                                    lastFlipTime = System.currentTimeMillis();
-                                }
-                            }).start()).start();
+                @Override
+                public void onTick(long millisUntilFinished) {
+                    pieCountdownView.setCurrentSlice(count++);
+                }
+
+                @Override
+                public void onFinish() {
+                    pieCountdownView.setCurrentSlice(10);
+
+                    checkPancakeDone();
+                }
+            };
+            countdownTimer.start();
+            animateSpatel(imageDisplay);
+            lastFlipTime = currentTime;
+        }
+    }
+
+    private void checkPancakeDone() {
+        if (pancakeStage >= 3) {
+            Toast.makeText(TheGame.this, "The pancake is done!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void animateSpatel(ImageView imageDisplay) {
+        float moveDistance = 200f;
+        spatel.animate()
+                .translationYBy(-moveDistance)
+                .setDuration(500)
+                .withEndAction(() -> spatel.animate()
+                        .translationYBy(moveDistance)
+                        .setDuration(500)
+                        .withEndAction(new Runnable() {
+                            @Override
+                            public void run() {
+                                updatePancakeStage(imageDisplay);
+                            }
+                        }).start()).start();
+    }
+
+    private void updatePancakeStage(ImageView imageDisplay) {
+        switch (pancakeStage) {
+            case 1:
+                imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
+                break;
+            case 2:
+                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
+                break;
+        }
+        if (pancakeStage < 3) {
+            pancakeStage++;
         }
     }
 
