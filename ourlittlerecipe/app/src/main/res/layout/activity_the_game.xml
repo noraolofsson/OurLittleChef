@@ -69,6 +69,17 @@
         app:layout_constraintVertical_bias="1.0" />
 
     <ImageView
+        android:id="@+id/soundicon"
+        android:layout_width="97dp"
+        android:layout_height="96dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/soundicon_foreground"
+        app:layout_constraintBottom_toTopOf="@+id/stekpanna"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/startCookingButton"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
         android:id="@+id/stekpanna"
         android:layout_width="493dp"
         android:layout_height="480dp"
@@ -116,7 +127,6 @@
         android:text="Start Cooking"
         app:layout_constraintBottom_toTopOf="@+id/stekpanna"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.454"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.693" />

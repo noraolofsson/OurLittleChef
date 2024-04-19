@@ -38,16 +38,22 @@ public class TheGame extends AppCompatActivity {
     private IMqttToken token;
 
     private Button goback;
+
+    private ImageView soundicon;
     final String sub_topic = "mamn01/LOKI/arduino";
     final String pub_topic = "mamn01/LOKI/android";
     private TextView ardMessage;
 
     private Button startCookingButton;
     private ImageView spatel;
+
+    private MediaPlayer mediaPlayer2;
     private TextView descMessage;
     private ConstraintLayout layout;
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
+
+    private MediaPlayer mediaPlayer;
     private SoundPool soundPool;
     int soundId;
     private AudioManager audioManager;
@@ -60,6 +66,24 @@ public class TheGame extends AppCompatActivity {
         Log.d("mqtt", "got past the connect");
 
         goback = findViewById(R.id.goback);
+
+        soundicon = findViewById(R.id.soundicon);
+
+        mediaPlayer = MediaPlayer.create(this, R.raw.sound);
+
+        soundicon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mediaPlayer.isPlaying()) {
+                    mediaPlayer.pause();
+                    mediaPlayer.seekTo(0);
+                } else {
+                    mediaPlayer.start();
+                }
+            }
+        });
+
+
 
         spatel = findViewById(R.id.spatel);
 
@@ -205,6 +229,8 @@ public class TheGame extends AppCompatActivity {
     }
 
 
+
+
     public void subscribe(String topic) {
         try {
             androidMqttClient.subscribe(topic,0);
@@ -232,7 +258,16 @@ public class TheGame extends AppCompatActivity {
         long currentTime = System.currentTimeMillis();
         if ((currentTime - lastFlipTime) < 10000) {
 
+            MediaPlayer mediaPlayer2 = MediaPlayer.create(TheGame.this, R.raw.notready);
+            mediaPlayer2.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override
+                public void onCompletion(MediaPlayer mp) {
+                    mp.release(); // Release the media player resources once the sound has finished playing
+                }
+            });
+            mediaPlayer2.start(); // Start playing the sound
             Toast.makeText(TheGame.this, "The pancake is not ready to be flipped", Toast.LENGTH_SHORT).show();
+
         } else {
 
             float moveDistance = 200f;

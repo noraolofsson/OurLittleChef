@@ -18,7 +18,7 @@ public class MainActivitya extends AppCompatActivity {
         setContentView(R.layout.activitya_main);
         soundbutton = findViewById(R.id.soundbutton);
 
-        mediaPlayer = MediaPlayer.create(this, R.raw.OurLittleChef);
+        mediaPlayer = MediaPlayer.create(this, R.raw.sound);
 
         soundbutton.setOnClickListener(new View.OnClickListener() {
             @Override
