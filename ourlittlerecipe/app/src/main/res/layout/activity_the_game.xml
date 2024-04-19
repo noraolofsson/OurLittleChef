@@ -119,6 +119,20 @@
         app:layout_constraintVertical_bias="0.323"
         android:visibility="gone" />
 
+    <com.example.myapplication.PieCountdownView
+        android:id="@+id/pieView"
+        android:layout_width="77dp"
+        android:layout_height="121dp"
+        android:layout_centerInParent="true"
+        app:layout_constraintBottom_toTopOf="@+id/spatel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.079"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/startCookingButton"
+        app:layout_constraintVertical_bias="0.0" />
+
+
+
     <Button
         android:id="@+id/startCookingButton"
         android:layout_width="219dp"

@@ -9,6 +9,7 @@ import android.media.MediaPlayer;
 import android.media.SoundPool;
 import android.os.Bundle;
 
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
@@ -38,6 +39,9 @@ public class TheGame extends AppCompatActivity {
     private IMqttToken token;
 
     private Button goback;
+
+    private PieCountdownView pieCountdownView;
+
 
     private ImageView soundicon;
     final String sub_topic = "mamn01/LOKI/arduino";
@@ -70,6 +74,10 @@ public class TheGame extends AppCompatActivity {
         soundicon = findViewById(R.id.soundicon);
 
         mediaPlayer = MediaPlayer.create(this, R.raw.sound);
+        pieCountdownView = findViewById(R.id.pieView);
+
+        // Example to set the pie to 5 slices filled
+        pieCountdownView.setCurrentSlice(5);
 
         soundicon.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -134,6 +142,20 @@ public class TheGame extends AppCompatActivity {
                 lastFlipTime = System.currentTimeMillis();
                 //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
                 //mediaPlayer.start();
+                new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
+                    int count = 1;
+
+                    @Override
+                    public void onTick(long millisUntilFinished) {
+                        pieCountdownView.setCurrentSlice(count++);
+                    }
+
+                    @Override
+                    public void onFinish() {
+                        pieCountdownView.setCurrentSlice(10); // Ensure the final slice is drawn
+                        // You can also perform additional actions when the timer finishes
+                    }
+                }.start();
             }
         });
 
