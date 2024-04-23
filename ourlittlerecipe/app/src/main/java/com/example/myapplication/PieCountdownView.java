@@ -31,7 +31,7 @@ public class PieCountdownView extends View {
 
     private void init() {
         paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(Color.BLUE);
+        paint.setColor(Color.rgb(147,172,152));
         paint.setStyle(Paint.Style.FILL);
     }
 

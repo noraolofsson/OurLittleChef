@@ -321,6 +321,9 @@ public class TheGame extends AppCompatActivity {
     private void checkPancakeDone() {
         if (pancakeStage >= 3) {
             Toast.makeText(TheGame.this, "The pancake is done!", Toast.LENGTH_SHORT).show();
+
+            Intent i = new Intent(this, FinishedGame.class);
+            startActivity(i);
         }
     }
 
