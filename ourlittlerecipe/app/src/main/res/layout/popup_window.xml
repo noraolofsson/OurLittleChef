@@ -11,6 +11,6 @@ android:background="#62def8">
     android:layout_centerInParent="true"
     android:layout_margin="30dp"
     android:textSize="22sp"
-    android:text="This is a popup window."/>
+    android:text="1. Make a pancake! The pancake starts to fry when you press ‘Start Cooking’\n 2. After 10 seconds the pancake needs to be flipped, you can't flip  it before it is done \n3. Flip it by moving the spatula back and forth  \n4. Now fry other side for 10 seconds and then flip \n5. Bon Appétit!"/>
 
 </RelativeLayout>
