@@ -29,88 +29,76 @@ import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
+import java.util.Timer;
+
 
 public class TheGame extends AppCompatActivity {
 
-    final String MQTT_HOST = "tcp://mqtt-dashboard.com:1883";
+    //MQTT
     //notera att det som används på mqtt brokern är broker.hivemq.com 8884
+    final String MQTT_HOST = "tcp://mqtt-dashboard.com:1883";
     private static final String CLIENT_ID = "OurLittleChef";
     private MqttAndroidClient androidMqttClient;
     private IMqttToken token;
-
-    private Button goback;
-    private CountDownTimer countdownTimer;
-
-    private PieCountdownView pieCountdownView;
-
-
-    private ImageView soundicon;
     final String sub_topic = "mamn01/LOKI/arduino";
     final String pub_topic = "mamn01/LOKI/android";
-    private TextView ardMessage;
 
+    //Clickables
+    private Button goback;
+    private ImageView soundicon;
     private Button startCookingButton;
-    private ImageView spatel;
 
+    //Timer
+    private CountDownTimer countdownTimer;
+    private PieCountdownView pieCountdownView;
+
+    //Sound
+    private MediaPlayer mediaPlayer;
     private MediaPlayer mediaPlayer2;
-    private TextView descMessage;
-    private ConstraintLayout layout;
+    private SoundPool soundPool = new SoundPool.Builder().setMaxStreams(1).build();
+    private AudioManager audioManager;
+    int soundId;
+
+    //Pancake variables
+    private ImageView spatel;
+    private ImageView imageDisplay;
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
 
-    private MediaPlayer mediaPlayer;
-    private SoundPool soundPool;
-    int soundId;
-    private AudioManager audioManager;
+    //???
+    private ConstraintLayout layout;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        Log.d("mqtt", "started the new activitiy");
+        Log.d("Loki", "started the pancake activity");
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_the_game);
-        connect();
+
+        connectMQTT();
         Log.d("mqtt", "got past the connect");
 
+
+        //Assigning up a lot of variables
+        //Views
         goback = findViewById(R.id.goback);
-
         soundicon = findViewById(R.id.soundicon);
-
-        mediaPlayer = MediaPlayer.create(this, R.raw.sound);
         pieCountdownView = findViewById(R.id.pieView);
+        layout = findViewById(R.id.rootLayout);
+        spatel = findViewById(R.id.spatel);
+        startCookingButton = findViewById(R.id.startCookingButton);
+        imageDisplay = findViewById(R.id.pale_pancake);
 
+        //Others
+        mediaPlayer = MediaPlayer.create(this, R.raw.sound);
+        audioManager = (AudioManager) getSystemService(this.AUDIO_SERVICE);
+        soundId = soundPool.load(this, R.raw.cookingsound, 1);
         // Example to set the pie to 5 slices filled
         pieCountdownView.setCurrentSlice(5);
 
-        soundicon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (mediaPlayer.isPlaying()) {
-                    mediaPlayer.pause();
-                    mediaPlayer.seekTo(0);
-                } else {
-                    mediaPlayer.start();
-                }
-            }
-        });
-
-
-
-        spatel = findViewById(R.id.spatel);
-
-        soundPool = new SoundPool.Builder().setMaxStreams(1).build();
-        audioManager = (AudioManager) getSystemService(this.AUDIO_SERVICE);
-        soundId = soundPool.load(this, R.raw.cookingsound, 1);
-
-        goback.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent= new Intent(TheGame.this, MainActivity.class);
-                startActivity(intent);
-                soundPool.stop(soundId);
-                soundPool.release();
-
-
-            }
-        });
+        setupSoundIcon();
+        setupGoBackButton();
+        setupStartCookingButton();
+        setupSpatelClick();
+        setupMQTTCallback();
 
         /*spatel.setOnClickListener(view -> {
             float originalY = spatel.getY(); // Get the original X position
@@ -128,9 +116,59 @@ public class TheGame extends AppCompatActivity {
                     .start();
         });*/
 
-        Button startCookingButton = findViewById(R.id.startCookingButton);
-        ImageView imageDisplay = findViewById(R.id.pale_pancake);
 
+        /*startCookingButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                imageDisplay.setVisibility(View.VISIBLE);
+                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        // Change the image to the pancake image after a delay
+                        imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                // Change the image to the pancake image after a delay
+                                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
+                            }
+                        }, 5000);
+                    }
+                }, 5000);
+
+            }
+        });*/
+
+
+
+    }
+
+    private void setupMQTTCallback() {
+        androidMqttClient.setCallback(new MqttCallback() {
+            @Override
+            public void connectionLost(Throwable cause) {
+            }
+            @Override
+            public void messageArrived(String topic, MqttMessage message) throws Exception {
+                Log.d("mqtt", "message received about: " + topic + " it said: " + new String(message.getPayload()).toLowerCase());
+                String fromArd = new String(message.getPayload()).toLowerCase();
+                startCooking(imageDisplay);
+            }
+
+                 @Override
+            public void deliveryComplete(IMqttDeliveryToken token) {
+            }
+        });
+    }
+
+    private void setupSpatelClick() {
+        spatel.setOnClickListener(view -> {
+            startCooking(imageDisplay);
+        });
+    }
+
+    private void setupStartCookingButton() {
         startCookingButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -159,60 +197,38 @@ public class TheGame extends AppCompatActivity {
                 }.start();
             }
         });
+    }
 
-        ImageView spatel = findViewById(R.id.spatel);
-        spatel.setOnClickListener(view -> {
-            startCooking(imageDisplay);
-        });
-
-        /*startCookingButton.setOnClickListener(new View.OnClickListener() {
+    private void setupGoBackButton() {
+        goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                imageDisplay.setVisibility(View.VISIBLE);
-                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        // Change the image to the pancake image after a delay
-                        imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                // Change the image to the pancake image after a delay
-                                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
-                            }
-                        }, 5000);
-                    }
-                }, 5000);
+                Intent intent= new Intent(TheGame.this, MainActivity.class);
+                startActivity(intent);
+                soundPool.stop(soundId);
+                soundPool.release();
+
 
             }
-        });*/
-
-        layout = findViewById(R.id.rootLayout);
-        ardMessage = findViewById(R.id.ardText);
-        //descMessage = findViewById(R.id.desc);
-
-         androidMqttClient.setCallback(new MqttCallback() {
-        @Override
-        public void connectionLost(Throwable cause) {
-        }
-        @Override
-        public void messageArrived(String topic, MqttMessage message) throws Exception {
-            Log.d("mqtt", "message received about: " + topic + " it said: " + new String(message.getPayload()).toLowerCase());
-            String fromArd = new String(message.getPayload()).toLowerCase();
-            ardMessage.setText(fromArd);
-            startCooking(imageDisplay);
-        }
-
-             @Override
-        public void deliveryComplete(IMqttDeliveryToken token) {
-        }
         });
+    }
 
+    private void setupSoundIcon() {
+        soundicon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mediaPlayer.isPlaying()) {
+                    mediaPlayer.pause();
+                    mediaPlayer.seekTo(0);
+                } else {
+                    mediaPlayer.start();
+                }
+            }
+        });
     }
 
 
-    public void connect() {
+    public void connectMQTT() {
         try {
             // Set up the persistence layer
             MemoryPersistence persistence = new MemoryPersistence();
@@ -241,17 +257,6 @@ public class TheGame extends AppCompatActivity {
             e.printStackTrace();
         }
     }
-
-    public void publish(String topic, String payload){
-        try {
-            MqttMessage mqttMessage = new MqttMessage(payload.getBytes());
-            androidMqttClient.publish(topic, mqttMessage);
-        } catch (MqttException e) {
-            e.printStackTrace();
-        }
-    }
-
-
 
 
     public void subscribe(String topic) {
