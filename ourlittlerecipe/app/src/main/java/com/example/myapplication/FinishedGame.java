@@ -35,6 +35,16 @@ public class FinishedGame extends AppCompatActivity {
         });
     }
 
+    @Override
+    public void onBackPressed() {
+        // Create an intent to navigate back to the landing screen (MainActivity)
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        // Finish the current activity so it is removed from the stack
+        finish();
+    }
+
 
 
 }

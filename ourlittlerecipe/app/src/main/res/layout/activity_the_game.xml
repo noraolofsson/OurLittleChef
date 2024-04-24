@@ -10,40 +10,6 @@
     android:backgroundTint="#C9DFE9"
     tools:context=".TheGame">
 
-    <!--<TextView
-        android:id="@+id/welcome"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Welcome to ourLittleChef"
-        android:textAppearance="@style/TextAppearance.AppCompat.Display3"
-        android:textColor="@color/white"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.500"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.100" />
-
-    <TextView
-        android:id="@+id/desc"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="We are currently under construction but here's what the arduino is saying"
-        android:textAppearance="@style/TextAppearance.AppCompat.Display1"
-        android:textColor="@color/white"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.492"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/welcome"
-        app:layout_constraintVertical_bias="0.414" />
-
--->
-
     <TextView
         android:id="@+id/ardText"
         android:layout_width="393dp"
@@ -150,6 +116,7 @@
         android:layout_width="200dp"
         android:layout_height="80dp"
         android:layout_centerInParent="true"
+        android:backgroundTint="#93AC98"
         android:text="Start Cooking"
         app:layout_constraintBottom_toTopOf="@+id/stekpanna"
         app:layout_constraintEnd_toEndOf="parent"

@@ -92,56 +92,15 @@ public class TheGame extends AppCompatActivity {
         audioManager = (AudioManager) getSystemService(this.AUDIO_SERVICE);
         soundId = soundPool.load(this, R.raw.cookingsound, 1);
         // Example to set the pie to 5 slices filled
-        pieCountdownView.setCurrentSlice(5);
+        pieCountdownView.setCurrentSlice(0);
 
+
+        //Setting up callbacks
         setupSoundIcon();
         setupGoBackButton();
         setupStartCookingButton();
         setupSpatelClick();
         setupMQTTCallback();
-
-        /*spatel.setOnClickListener(view -> {
-            float originalY = spatel.getY(); // Get the original X position
-            float moveDistance = 200f; // Set the distance to move
-            spatel.animate()
-                    .translationYBy(-moveDistance) // Move to the left
-                    .setDuration(500) // Duration for one half of the movement
-                    .withEndAction(() -> {
-                        // Move back to the original position after the first half of the animation
-                        spatel.animate()
-                                .translationYBy(moveDistance) // Move to the right (back to original position)
-                                .setDuration(500) // Duration for the second half of the movement
-                                .start();
-                    })
-                    .start();
-        });*/
-
-
-        /*startCookingButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                imageDisplay.setVisibility(View.VISIBLE);
-                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        // Change the image to the pancake image after a delay
-                        imageDisplay.setImageResource(R.mipmap.medium_pancake_foreground);
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                // Change the image to the pancake image after a delay
-                                imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
-                            }
-                        }, 5000);
-                    }
-                }, 5000);
-
-            }
-        });*/
-
-
-
     }
 
     private void setupMQTTCallback() {
@@ -327,8 +286,9 @@ public class TheGame extends AppCompatActivity {
         if (pancakeStage >= 3) {
             Toast.makeText(TheGame.this, "The pancake is done!", Toast.LENGTH_SHORT).show();
 
-            Intent i = new Intent(this, FinishedGame.class);
-            startActivity(i);
+            Intent intent = new Intent(this, FinishedGame.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
         }
     }
 

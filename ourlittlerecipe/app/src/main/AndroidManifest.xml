@@ -28,6 +28,9 @@
             android:name=".TheGame"
             android:exported="false" />
         <activity
+            android:name=".FinishedGame"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

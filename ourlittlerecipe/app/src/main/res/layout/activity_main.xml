@@ -12,7 +12,6 @@
         android:id="@+id/button"
         android:layout_width="316dp"
         android:layout_height="107dp"
-        android:background="@drawable/rounded_button"
         android:backgroundTint="#F4D8D8"
         android:onClick="launchGame"
         android:text="Start Game"
