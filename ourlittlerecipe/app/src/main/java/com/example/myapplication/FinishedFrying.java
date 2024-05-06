@@ -26,9 +26,7 @@ public class FinishedFrying extends AppCompatActivity {
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent= new Intent(FinishedFrying.this, MainActivity.class);
-                startActivity(intent);
-
+                onBackPressed();
             }
         });
     }

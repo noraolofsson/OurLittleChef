@@ -3,6 +3,7 @@ package com.example.myapplication;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +17,8 @@ public class TheGame extends AppCompatActivity {
 
         ImageView startWhiskingImage = findViewById(R.id.startWhiskingImage);
         ImageView startFryingImage = findViewById((R.id.startFryingImage));
+        Button goback = findViewById(R.id.goback);
+
 
         // Set OnClickListener on ImageView
         startWhiskingImage.setOnClickListener(new View.OnClickListener() {
@@ -32,7 +35,12 @@ public class TheGame extends AppCompatActivity {
             }
         });
 
-
+        goback.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
 
     }

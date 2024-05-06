@@ -167,13 +167,10 @@ public class FryPancake extends AppCompatActivity {
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent= new Intent(FryPancake.this, MainActivity.class);
-                startActivity(intent);
                 soundPool.stop(soundId);
                 soundPool.release();
                 mediaPlayer.stop();
-
-
+                finish();
             }
         });
     }
@@ -257,7 +254,7 @@ public class FryPancake extends AppCompatActivity {
                 mediaPlayer2.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                     @Override
                     public void onCompletion(MediaPlayer mp) {
-                        mp.release();
+                        mp.reset();
                     }
                 });
                 mediaPlayer2.start();
