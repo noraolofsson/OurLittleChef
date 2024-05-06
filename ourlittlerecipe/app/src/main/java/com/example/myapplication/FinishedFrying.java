@@ -1,4 +1,5 @@
 package com.example.myapplication;
+
 import static android.system.Os.connect;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -7,7 +8,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
-
 
 public class FinishedFrying extends AppCompatActivity {
     private ImageView donePancake;
@@ -22,13 +22,10 @@ public class FinishedFrying extends AppCompatActivity {
 
         goback = findViewById(R.id.goback);
 
-
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent= new Intent(FinishedFrying.this, MainActivity.class);
-                startActivity(intent);
-
+                onBackPressed();
             }
         });
     }
@@ -42,7 +39,5 @@ public class FinishedFrying extends AppCompatActivity {
         // Finish the current activity so it is removed from the stack
         finish();
     }
-
-
 
 }

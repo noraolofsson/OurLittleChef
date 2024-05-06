@@ -8,15 +8,21 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 
 public class MainActivityTextB extends AppCompatActivity {
+    private Button gameButton;
+    private Button infoButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_text_b);
+        gameButton = findViewById(R.id.button);
+        infoButton = findViewById(R.id.button2);
+
     }
 
     public void launchGame(View view) {
@@ -25,10 +31,11 @@ public class MainActivityTextB extends AppCompatActivity {
     }
 
     public void onButtonShowPopupWindowClick(View view) {
+        gameButton.setVisibility(View.INVISIBLE);
+        infoButton.setVisibility(View.INVISIBLE);
 
         // inflate the layout of the popup window
-        LayoutInflater inflater = (LayoutInflater)
-                getSystemService(LAYOUT_INFLATER_SERVICE);
+        LayoutInflater inflater = (LayoutInflater) getSystemService(LAYOUT_INFLATER_SERVICE);
         View popupView = inflater.inflate(R.layout.popup_window, null);
 
         // create the popup window
@@ -45,6 +52,8 @@ public class MainActivityTextB extends AppCompatActivity {
         popupView.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {
+                gameButton.setVisibility(View.VISIBLE);
+                infoButton.setVisibility(View.VISIBLE);
                 popupWindow.dismiss();
                 return true;
             }

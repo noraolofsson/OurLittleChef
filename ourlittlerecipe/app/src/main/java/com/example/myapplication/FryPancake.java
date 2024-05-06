@@ -17,26 +17,25 @@ import android.widget.Toast;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 
+public class FryPancake extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener {
 
-public class FryPancake extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener  {
-
-    //Clickables
+    // Clickables
     private Button goback;
     private ImageView soundicon;
     private Button startCookingButton;
 
-    //Timer
+    // Timer
     private CountDownTimer countdownTimer;
     private PieCountdownView pieCountdownView;
 
-    //Sound
+    // Sound
     private MediaPlayer mediaPlayer;
     private MediaPlayer mediaPlayer2;
     private SoundPool soundPool = new SoundPool.Builder().setMaxStreams(1).build();
     private AudioManager audioManager;
     int soundId;
 
-    //Pancake variables
+    // Pancake variables
     private ImageView spatel;
     private ImageView imageDisplay;
     private int pancakeStage = 0;
@@ -44,9 +43,9 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
 
     private boolean clicked = false;
 
-
-    //???
+    // ???
     private ConstraintLayout layout;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("Loki", "started the pancake activity");
@@ -54,8 +53,8 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(this);
         setContentView(R.layout.activity_frypancake);
 
-        //Assigning up a lot of variables
-        //Views
+        // Assigning up a lot of variables
+        // Views
         goback = findViewById(R.id.goback);
         soundicon = findViewById(R.id.soundicon);
         pieCountdownView = findViewById(R.id.pieView);
@@ -64,14 +63,14 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         startCookingButton = findViewById(R.id.startCookingButton);
         imageDisplay = findViewById(R.id.pale_pancake);
 
-        //Others
+        // Others
         mediaPlayer = MediaPlayer.create(this, R.raw.sound);
         audioManager = (AudioManager) getSystemService(this.AUDIO_SERVICE);
         soundId = soundPool.load(this, R.raw.cookingsound, 1);
         // Example to set the pie to 5 slices filled
         pieCountdownView.setCurrentSlice(0);
 
-        //Setting up callbacks
+        // Setting up callbacks
         setupSoundIcon();
         setupGoBackButton();
         setupStartCookingButton();
@@ -90,24 +89,25 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         startCookingButton.setOnClickListener(new View.OnClickListener() {
 
             @Override
-            public void onClick (View v){
-            clicked = true;
-            //startCookingButton.setEnabled(true);
-            pancakeStage = 1;
-            imageDisplay.setVisibility(View.VISIBLE);
-            imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-            float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-            soundPool.play(soundId, volume, volume, 1, 100, 1f);
-            lastFlipTime = System.currentTimeMillis();
-            //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
-            //mediaPlayer.start();
-            startPieCountDown();
+            public void onClick(View v) {
+                clicked = true;
+                // startCookingButton.setEnabled(true);
+                pancakeStage = 1;
+                imageDisplay.setVisibility(View.VISIBLE);
+                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+                float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+                        / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                soundPool.play(soundId, volume, volume, 1, 100, 1f);
+                lastFlipTime = System.currentTimeMillis();
+                // MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
+                // mediaPlayer.start();
+                startPieCountDown();
             }
 
         });
     }
 
-    private void startPieCountDown(){
+    private void startPieCountDown() {
         new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
             int count = 1;
 
@@ -128,13 +128,10 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent= new Intent(FryPancake.this, MainActivity.class);
-                startActivity(intent);
                 soundPool.stop(soundId);
                 soundPool.release();
                 mediaPlayer.stop();
-
-
+                finish();
             }
         });
     }
@@ -154,7 +151,6 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         });
     }
 
-
     public void startCooking(ImageView imageDisplay) {
         long currentTime = System.currentTimeMillis();
         if ((currentTime - lastFlipTime) < 10000) {
@@ -164,7 +160,7 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
                 mediaPlayer2.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                     @Override
                     public void onCompletion(MediaPlayer mp) {
-                        mp.release();
+                        mp.reset();
                     }
                 });
                 mediaPlayer2.start();
@@ -223,7 +219,8 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
                             public void run() {
                                 updatePancakeStage(imageDisplay);
                             }
-                        }).start()).start();
+                        }).start())
+                .start();
     }
 
     private void updatePancakeStage(ImageView imageDisplay) {
@@ -244,7 +241,6 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
     public void onMessageReceived(String message) {
         startCooking(imageDisplay);
     }
-
 
     @Override
     protected void onDestroy() {
