@@ -24,7 +24,7 @@ public class MainActivityb extends AppCompatActivity {
             }
         });
         mediaPlayer.start(); // Start playing the sound
-        Intent i = new Intent(this, TheGame.class);
+        Intent i = new Intent(this, FryPancake.class);
         startActivity(i);
     }
 }

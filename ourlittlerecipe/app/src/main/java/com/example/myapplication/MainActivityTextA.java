@@ -20,7 +20,7 @@ public class MainActivityTextA extends AppCompatActivity {
     }
 
     public void launchGame(View view) {
-        Intent i = new Intent(this, TheGame.class);
+        Intent i = new Intent(this, FryPancake.class);
 
         LayoutInflater inflater = (LayoutInflater)
                 getSystemService(LAYOUT_INFLATER_SERVICE);

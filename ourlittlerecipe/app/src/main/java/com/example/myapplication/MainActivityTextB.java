@@ -20,7 +20,7 @@ public class MainActivityTextB extends AppCompatActivity {
     }
 
     public void launchGame(View view) {
-        Intent i = new Intent(this, TheGame.class);
+        Intent i = new Intent(this, FryPancake.class);
         startActivity(i);
     }
 
