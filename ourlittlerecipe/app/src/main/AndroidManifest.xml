@@ -28,7 +28,7 @@
             android:name=".FryPancake"
             android:exported="false" />
         <activity
-            android:name=".FinishedGame"
+            android:name=".FinishedFrying"
             android:exported="false" />
         <activity
             android:name=".TheGame"

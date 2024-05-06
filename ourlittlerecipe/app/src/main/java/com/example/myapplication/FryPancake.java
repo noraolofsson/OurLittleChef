@@ -177,6 +177,7 @@ public class FryPancake extends AppCompatActivity {
                 } else {
                     mediaPlayer.start();
                 }
+
             }
         });
     }
@@ -280,8 +281,9 @@ public class FryPancake extends AppCompatActivity {
     private void checkPancakeDone() {
         if (pancakeStage >= 3) {
             Toast.makeText(FryPancake.this, "The pancake is done!", Toast.LENGTH_SHORT).show();
+            soundPool.stop(soundId);
 
-            Intent intent = new Intent(this, FinishedGame.class);
+            Intent intent = new Intent(this, FinishedFrying.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         }
