@@ -81,7 +81,9 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
 
     private void setupSpatelClick() {
         spatel.setOnClickListener(view -> {
-            startCooking(imageDisplay);
+            if(pancakeStage != 0) {
+                startCooking(imageDisplay);
+            }
         });
     }
 
@@ -248,7 +250,6 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(null);
         super.onDestroy();
         soundPool.release();
-
     }
 
 }
