@@ -23,11 +23,9 @@ public class MainActivityTextA extends AppCompatActivity {
     }
 
     public void launchGame(View view) {
-        Intent i = new Intent(this, TheGame.class);
-        gameButton.setVisibility(View.INVISIBLE);
+        Intent i = new Intent(this, FryPancake.class);
 
-        LayoutInflater inflater = (LayoutInflater)
-                getSystemService(LAYOUT_INFLATER_SERVICE);
+        LayoutInflater inflater = (LayoutInflater) getSystemService(LAYOUT_INFLATER_SERVICE);
         View popupView = inflater.inflate(R.layout.popup_window, null);
 
         // create the popup window

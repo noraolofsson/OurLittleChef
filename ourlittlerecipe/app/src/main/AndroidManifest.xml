@@ -25,10 +25,13 @@
             android:name=".MainActivityTextA"
             android:exported="true" />
         <activity
-            android:name=".TheGame"
+            android:name=".FryPancake"
             android:exported="false" />
         <activity
-            android:name=".FinishedGame"
+            android:name=".FinishedFrying"
+            android:exported="false" />
+        <activity
+            android:name=".TheGame"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

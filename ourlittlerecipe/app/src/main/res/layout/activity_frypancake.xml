@@ -8,7 +8,7 @@
     android:background="#C9DFE9"
 
     android:backgroundTint="#C9DFE9"
-    tools:context=".TheGame">
+    tools:context=".FryPancake">
 
     <TextView
         android:id="@+id/ardText"
