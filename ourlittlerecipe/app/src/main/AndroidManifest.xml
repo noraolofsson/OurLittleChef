@@ -34,6 +34,9 @@
             android:name=".TheGame"
             android:exported="false" />
         <activity
+            android:name=".OurApplicationsGlobalState"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

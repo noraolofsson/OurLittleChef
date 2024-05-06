@@ -78,7 +78,46 @@ void setup() {
     ; // wait for serial port to connect. Needed for native USB port only
   }
 
-  // attempt to connect to WiFi network:
+  connect_to_wifi();
+
+  connect_to_mqtt();
+
+  subscribe_to_topic();
+
+  //--------------------OUR PART
+
+  setup_pins();
+}
+
+bool retained = false;
+int qos = 1;
+bool dup = false;
+
+String payload;
+
+int timestamp = millis();
+
+typedef void (*FunctionPointer)();
+FunctionPointer currentFunction = default_function;
+
+void loop() {
+  // call poll() regularly to allow the library to receive MQTT messages and
+  // send MQTT keep alives which avoids being disconnected by the broker
+  mqttClient.poll();
+
+  // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
+  // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
+
+  int y = analogRead(Y_ACCS);
+  int x = analogRead(X_ACCS);
+  int total = x + y;
+
+  (*currentFunction)();
+
+}
+
+void connect_to_wifi() {
+    // attempt to connect to WiFi network:
   Serial.print("Attempting to connect to WPA SSID: ");
   Serial.println(ssid);
   while (WiFi.begin(ssid, pass) != WL_CONNECTED) {
@@ -86,10 +125,10 @@ void setup() {
     Serial.print(".");
     delay(5000);
   }
-
   Serial.println("You're connected to the network");
   Serial.println();
-
+}
+void connect_to_mqtt() {
   // You can provide a unique client ID, if not set the library uses Arduino-millis()
   // Each client must have a unique client ID
   // mqttClient.setId("clientId");
@@ -123,7 +162,8 @@ void setup() {
 
   Serial.println("You're connected to the MQTT broker!");
   Serial.println();
-
+}
+void subscribe_to_topic() {
   // set the message receive callback
   mqttClient.onMessage(onMqttMessage);
 
@@ -144,10 +184,8 @@ void setup() {
   Serial.print("Waiting for messages on topic: ");
   Serial.println(inTopic);
   Serial.println();
-
-  //--------------------OUR PART
-
-  //attachInterrupt(digitalToInterrupt(button), makeCoffee, LOW)
+}
+void setup_pins() {
   Serial.begin(9600);
   pinMode(Y_ACCS, INPUT);
   pinMode(X_ACCS, INPUT);
@@ -156,31 +194,9 @@ void setup() {
   Serial.println("we gucci");
 }
 
-bool retained = false;
-int qos = 1;
-bool dup = false;
-
-String payload;
-
-int timestamp = millis();
-
-void loop() {
-  // call poll() regularly to allow the library to receive MQTT messages and
-  // send MQTT keep alives which avoids being disconnected by the broker
-  mqttClient.poll();
-
-  // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
-  // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
-
-  int y = analogRead(Y_ACCS);
-  int x = analogRead(X_ACCS);
-  int total = x + y;
-
-  
-
+void default_function() {
+  //do nothing
 }
-
-
 void whisk_batter() {
   //If x movement is detected
   if(x > 600){
@@ -199,9 +215,9 @@ void whisk_batter() {
       ledSwapsInARow = 0;
     }
     lastLed = 11;
-  } else {
-    digitalWrite(LED_X, LOW);
-  }
+    } else {
+      digitalWrite(LED_X, LOW);
+    }
 
   //If y movement is detected
   if(y > 600){
@@ -232,9 +248,8 @@ void whisk_batter() {
     mqttClient.print(payload);
     mqttClient.endMessage();  
   }
- }
-
-  void fry_pancake() {
+}
+void fry_pancake() {
       //If x movement is detected
     if(x > 550){
       //Serial.println("x is high. It is: " + xAccs);
@@ -276,11 +291,20 @@ void whisk_batter() {
       mqttClient.endMessage();
       count = 0;
     } 
+}
+
+void onMqttMessage(int messageSize, String payload) {
+
+  if (payload == "whisk game started") {
+    currentFunction = whisk_batter;
+  } 
+  if (payload == "fry game started") {
+    currentFunction = fry_pancake;
+  }
+  if payload == "game ended" {
+    currentFunction = default_function;
   }
 
-
-
-void onMqttMessage(int messageSize) {
   // we received a message, print out the topic and contents
   Serial.print("Received a message with topic '");
   Serial.print(mqttClient.messageTopic());
@@ -300,6 +324,8 @@ void onMqttMessage(int messageSize) {
   }
   Serial.println();
 }
+
+
 
 
 

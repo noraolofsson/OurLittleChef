@@ -16,27 +16,9 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
-import org.eclipse.paho.android.service.MqttAndroidClient;
-import org.eclipse.paho.client.mqttv3.IMqttActionListener;
-import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
-import org.eclipse.paho.client.mqttv3.IMqttToken;
-import org.eclipse.paho.client.mqttv3.MqttCallback;
-import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
-import org.eclipse.paho.client.mqttv3.MqttException;
-import org.eclipse.paho.client.mqttv3.MqttMessage;
-import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
 
-public class FryPancake extends AppCompatActivity {
-
-    //MQTT
-    //notera att det som används på mqtt brokern är broker.hivemq.com 8884
-    final String MQTT_HOST = "tcp://mqtt-dashboard.com:1883";
-    private static final String CLIENT_ID = "OurLittleChef";
-    private MqttAndroidClient androidMqttClient;
-    private IMqttToken token;
-    final String sub_topic = "mamn01/LOKI/arduino";
-    final String pub_topic = "mamn01/LOKI/android";
+public class FryPancake extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener  {
 
     //Clickables
     private Button goback;
@@ -69,11 +51,8 @@ public class FryPancake extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("Loki", "started the pancake activity");
         super.onCreate(savedInstanceState);
+        ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(this);
         setContentView(R.layout.activity_frypancake);
-
-        connectMQTT();
-        Log.d("mqtt", "got past the connect");
-
 
         //Assigning up a lot of variables
         //Views
@@ -92,31 +71,13 @@ public class FryPancake extends AppCompatActivity {
         // Example to set the pie to 5 slices filled
         pieCountdownView.setCurrentSlice(0);
 
-
         //Setting up callbacks
         setupSoundIcon();
         setupGoBackButton();
         setupStartCookingButton();
         setupSpatelClick();
-        setupMQTTCallback();
-    }
 
-    private void setupMQTTCallback() {
-        androidMqttClient.setCallback(new MqttCallback() {
-            @Override
-            public void connectionLost(Throwable cause) {
-            }
-            @Override
-            public void messageArrived(String topic, MqttMessage message) throws Exception {
-                Log.d("mqtt", "message received about: " + topic + " it said: " + new String(message.getPayload()).toLowerCase());
-                String fromArd = new String(message.getPayload()).toLowerCase();
-                startCooking(imageDisplay);
-            }
-
-                 @Override
-            public void deliveryComplete(IMqttDeliveryToken token) {
-            }
-        });
+        ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(this);
     }
 
     private void setupSpatelClick() {
@@ -194,60 +155,6 @@ public class FryPancake extends AppCompatActivity {
     }
 
 
-    public void connectMQTT() {
-        try {
-            // Set up the persistence layer
-            MemoryPersistence persistence = new MemoryPersistence();
-
-            // Initialize the MQTT client
-            androidMqttClient = new MqttAndroidClient(this.getApplicationContext(), MQTT_HOST, CLIENT_ID, new MemoryPersistence());
-
-            // Set up the connection options
-            MqttConnectOptions connectOptions = new MqttConnectOptions();
-            connectOptions.setCleanSession(true);
-
-            // Connect to the broker
-            token = androidMqttClient.connect(connectOptions);
-            token.setActionCallback(new IMqttActionListener() {
-                @Override
-                public void onSuccess(IMqttToken asyncActionToken) {
-                    subscribe(sub_topic);
-                }
-
-                @Override
-                public void onFailure(IMqttToken asyncActionToken, Throwable exception) {
-                    Log.d("mqtt", "no connection");
-                }
-            });
-        } catch (MqttException e) {
-            e.printStackTrace();
-        }
-    }
-
-
-    public void subscribe(String topic) {
-        try {
-            androidMqttClient.subscribe(topic,0);
-        } catch (MqttException e) {
-            // Handle the exception, log, or notify the user
-            e.printStackTrace();
-        }
-    }
-    @Override
-    protected void onDestroy() {
-        disconnect();
-        super.onDestroy();
-        soundPool.release();
-
-    }
-    public void disconnect() {
-        try {
-            androidMqttClient.disconnect();
-        } catch (MqttException e) {
-            e.printStackTrace();
-        }
-    }
-
     public void startCooking(ImageView imageDisplay) {
         long currentTime = System.currentTimeMillis();
         if ((currentTime - lastFlipTime) < 10000) {
@@ -283,7 +190,7 @@ public class FryPancake extends AppCompatActivity {
                     checkPancakeDone();
                 }
             };
-            if (clicked == true) {
+            if (clicked) {
                 countdownTimer.start();
                 animateSpatel(imageDisplay);
                 lastFlipTime = currentTime;
@@ -331,6 +238,21 @@ public class FryPancake extends AppCompatActivity {
         if (pancakeStage < 3) {
             pancakeStage++;
         }
+    }
+
+    @Override
+    public void onMessageReceived(String message) {
+        startCooking(imageDisplay);
+    }
+
+
+    @Override
+    protected void onDestroy() {
+        ((OurApplicationsGlobalState) getApplication()).disconnectFromMQTT();
+        ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(null);
+        super.onDestroy();
+        soundPool.release();
+
     }
 
 }
