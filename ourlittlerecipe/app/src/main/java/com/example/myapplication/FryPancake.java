@@ -90,18 +90,20 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
 
             @Override
             public void onClick(View v) {
-                clicked = true;
-                // startCookingButton.setEnabled(true);
-                pancakeStage = 1;
-                imageDisplay.setVisibility(View.VISIBLE);
-                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-                float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
-                        / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-                soundPool.play(soundId, volume, volume, 1, 100, 1f);
-                lastFlipTime = System.currentTimeMillis();
-                // MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
-                // mediaPlayer.start();
-                startPieCountDown();
+                if (!clicked){
+                    // startCookingButton.setEnabled(true);
+                    pancakeStage = 1;
+                    imageDisplay.setVisibility(View.VISIBLE);
+                    imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+                    float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+                            / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                    soundPool.play(soundId, volume, volume, 1, 100, 1f);
+                    lastFlipTime = System.currentTimeMillis();
+                    // MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
+                    // mediaPlayer.start();
+                    clicked = true;
+                    startPieCountDown();
+                }
             }
 
         });
