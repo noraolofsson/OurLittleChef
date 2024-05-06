@@ -60,6 +60,9 @@ public class FryPancake extends AppCompatActivity {
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
 
+    private boolean clicked = false;
+
+
     //???
     private ConstraintLayout layout;
     @Override
@@ -124,33 +127,40 @@ public class FryPancake extends AppCompatActivity {
 
     private void setupStartCookingButton() {
         startCookingButton.setOnClickListener(new View.OnClickListener() {
+
             @Override
-            public void onClick(View v) {
-
-                pancakeStage = 1;
-                imageDisplay.setVisibility(View.VISIBLE);
-                imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-                float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-                soundPool.play(soundId, volume, volume, 1, 100, 1f);
-                lastFlipTime = System.currentTimeMillis();
-                //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
-                //mediaPlayer.start();
-                new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
-                    int count = 1;
-
-                    @Override
-                    public void onTick(long millisUntilFinished) {
-                        pieCountdownView.setCurrentSlice(count++);
-                    }
-
-                    @Override
-                    public void onFinish() {
-                        pieCountdownView.setCurrentSlice(10); // Ensure the final slice is drawn
-                        // You can also perform additional actions when the timer finishes
-                    }
-                }.start();
+            public void onClick (View v){
+            clicked = true;
+            //startCookingButton.setEnabled(true);
+            pancakeStage = 1;
+            imageDisplay.setVisibility(View.VISIBLE);
+            imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
+            float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            soundPool.play(soundId, volume, volume, 1, 100, 1f);
+            lastFlipTime = System.currentTimeMillis();
+            //MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
+            //mediaPlayer.start();
+            startPieCountDown();
             }
+
         });
+    }
+
+    private void startPieCountDown(){
+        new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
+            int count = 1;
+
+            @Override
+            public void onTick(long millisUntilFinished) {
+                pieCountdownView.setCurrentSlice(count++);
+            }
+
+            @Override
+            public void onFinish() {
+                pieCountdownView.setCurrentSlice(10); // Ensure the final slice is drawn
+                // You can also perform additional actions when the timer finishes
+            }
+        }.start();
     }
 
     private void setupGoBackButton() {
@@ -161,6 +171,7 @@ public class FryPancake extends AppCompatActivity {
                 startActivity(intent);
                 soundPool.stop(soundId);
                 soundPool.release();
+                mediaPlayer.stop();
 
 
             }
@@ -272,9 +283,11 @@ public class FryPancake extends AppCompatActivity {
                     checkPancakeDone();
                 }
             };
-            countdownTimer.start();
-            animateSpatel(imageDisplay);
-            lastFlipTime = currentTime;
+            if (clicked == true) {
+                countdownTimer.start();
+                animateSpatel(imageDisplay);
+                lastFlipTime = currentTime;
+            }
         }
     }
 
@@ -282,6 +295,7 @@ public class FryPancake extends AppCompatActivity {
         if (pancakeStage >= 3) {
             Toast.makeText(FryPancake.this, "The pancake is done!", Toast.LENGTH_SHORT).show();
             soundPool.stop(soundId);
+            mediaPlayer.stop();
 
             Intent intent = new Intent(this, FinishedFrying.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
