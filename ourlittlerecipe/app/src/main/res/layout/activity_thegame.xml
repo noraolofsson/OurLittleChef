@@ -90,9 +90,9 @@
 
     <ImageView
         android:id="@+id/startFryingImage"
-        android:layout_width="135dp"
-        android:layout_height="205dp"
-        android:src="@drawable/pancakefry"
+        android:layout_width="269dp"
+        android:layout_height="282dp"
+        android:src="@mipmap/fryinglogo_foreground"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
