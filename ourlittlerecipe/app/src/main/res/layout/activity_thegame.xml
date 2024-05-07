@@ -78,15 +78,15 @@
 
     <ImageView
         android:id="@+id/startWhiskingImage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="236dp"
+        android:layout_height="286dp"
         app:layout_constraintBottom_toBottomOf="@+id/goback"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.222"
-        app:srcCompat="@mipmap/batter" />
+        app:srcCompat="@mipmap/whisking_foreground" />
 
     <ImageView
         android:id="@+id/startFryingImage"
