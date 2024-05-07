@@ -45,8 +45,10 @@
 // char ssid[] = SECRET_SSID;    // your network SSID (name)
 // char pass[] = SECRET_PASS;
 // När detta fungerar så kan vi ta bort raderna nedan
-char ssid[] = "VR-Lab";     // your network SSID (name)
-char pass[] = "wifivrlab1"; // your network password (use for WPA, or use as key for WEP)
+//char ssid[] = "VR-Lab";     // your network SSID (name)
+//char pass[] = "wifivrlab1"; // your network password (use for WPA, or use as key for WEP)
+char ssid[] = "Filips iPhone (2)";     // your network SSID (name)
+char pass[] = "loggainnu"; // your network password (use for WPA, or use as key for WEP)
 
 // To connect with SSL/TLS:
 // 1) Change WiFiClient to WiFiSSLClient.
@@ -207,8 +209,8 @@ void default_function()
 void whisk_batter()
 {
 
-  int y = analogRead(Y_ACCS);
-  int x = analogRead(X_ACCS);
+  int y = analogRead(Y_ACCS_WHISK);
+  int x = analogRead(X_ACCS_WHISK);
   int total = x + y;
   int ledSwapsInARow = 0;
   int lastLed = 0;
@@ -282,11 +284,7 @@ void fry_pancake()
   int x = analogRead(X_ACCS_FRY);
   // If x movement is detected
 
-  int y = analogRead(Y_ACCS);
-  int x = analogRead(X_ACCS);
-  int total = x + y;
-  int ledSwapsInARow = 0;
-  int lastLed = 0;
+
 
   if (x > 550)
   {
@@ -341,9 +339,10 @@ void fry_pancake()
   }
 }
 
-void onMqttMessage(int messageSize, String payload)
+void onMqttMessage(int messageSize, String &payload)
 {
   Serial.print("new message");
+  string payload = payload
   Serial.print(payload);
 
   if (payload == "whisk game started")
@@ -381,3 +380,4 @@ void onMqttMessage(int messageSize, String payload)
     }
     Serial.println();
   }
+}
