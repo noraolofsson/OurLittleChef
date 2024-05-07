@@ -25,6 +25,19 @@
         app:layout_constraintVertical_bias="0.746" />
 
     <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="700dp"
+        android:layout_height="876dp"
+        android:layout_marginTop="80dp"
+        android:alpha=".15"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.571"
+        app:srcCompat="@mipmap/promopic" />
+
+    <ImageView
         android:id="@+id/logo"
         android:layout_width="423dp"
         android:layout_height="320dp"
