@@ -108,9 +108,6 @@ void loop() {
   // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
   // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
 
-  int y = analogRead(Y_ACCS);
-  int x = analogRead(X_ACCS);
-  int total = x + y;
 
   (*currentFunction)();
 
@@ -198,6 +195,14 @@ void default_function() {
   //do nothing
 }
 void whisk_batter() {
+
+  
+  int y = analogRead(Y_ACCS);
+  int x = analogRead(X_ACCS);
+  int total = x + y;
+  int ledSwapsInARow = 0;
+  int lastLed = 0;
+
   //If x movement is detected
   if(x > 600){
     //Serial.println("x is high. It is: " + xAccs);
@@ -251,6 +256,13 @@ void whisk_batter() {
 }
 void fry_pancake() {
       //If x movement is detected
+ 
+  int y = analogRead(Y_ACCS);
+  int x = analogRead(X_ACCS);
+  int total = x + y;
+  int ledSwapsInARow = 0;
+  int lastLed = 0;
+
     if(x > 550){
       //Serial.println("x is high. It is: " + xAccs);
       digitalWrite(LED_Y, LOW);
@@ -294,6 +306,8 @@ void fry_pancake() {
 }
 
 void onMqttMessage(int messageSize, String payload) {
+  Serial.print("new message");
+  Serial.print(payload);
 
   if (payload == "whisk game started") {
     currentFunction = whisk_batter;
@@ -301,7 +315,7 @@ void onMqttMessage(int messageSize, String payload) {
   if (payload == "fry game started") {
     currentFunction = fry_pancake;
   }
-  if payload == "game ended" {
+  if (payload == "game ended") {
     currentFunction = default_function;
   }
 
