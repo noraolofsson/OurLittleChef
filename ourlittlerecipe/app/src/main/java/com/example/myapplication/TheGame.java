@@ -10,6 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class TheGame extends AppCompatActivity {
 
+    private OurApplicationsGlobalState globalState;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -18,6 +20,8 @@ public class TheGame extends AppCompatActivity {
         ImageView startWhiskingImage = findViewById(R.id.startWhiskingImage);
         ImageView startFryingImage = findViewById((R.id.startFryingImage));
         Button goback = findViewById(R.id.goback);
+
+        globalState = ((OurApplicationsGlobalState) getApplication());
 
         // Set OnClickListener on ImageView
         startWhiskingImage.setOnClickListener(new View.OnClickListener() {
@@ -44,12 +48,14 @@ public class TheGame extends AppCompatActivity {
     }
 
     public void launchFryPancake(View view) {
+        globalState.publish(globalState.pub_topic,"fry game started");
         Intent i = new Intent(this, FryPancake.class);
         startActivity(i);
     }
 
     /*
      * public void launchWhiskBatter(View view) {
+     * globalState.publish(globalState.pub_topic,"whisk game started");
      * Intent i = new Intent(this, WhiskBatter.class);
      * startActivity(i);
      * }

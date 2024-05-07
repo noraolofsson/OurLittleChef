@@ -34,8 +34,10 @@
 
 #define LED_X   11
 #define LED_Y   10
-#define Y_ACCS  A0
-#define X_ACCS  A1
+#define Y_ACCS_WHISK  A0
+#define X_ACCS_WHISK  A1
+#define FLIP        A2
+#define X_ACCS_FRY  A3
 
 //#include "arduino_secrets.h" denna hittades inte när jag kör koden så jag lägger in det manuelltyy
 ///////please enter your sensitive data in the Secret tab/arduino_secrets.h
@@ -107,10 +109,6 @@ void loop() {
 
   // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
   // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
-
-  int y = analogRead(Y_ACCS);
-  int x = analogRead(X_ACCS);
-  int total = x + y;
 
   (*currentFunction)();
 
@@ -187,8 +185,9 @@ void subscribe_to_topic() {
 }
 void setup_pins() {
   Serial.begin(9600);
-  pinMode(Y_ACCS, INPUT);
-  pinMode(X_ACCS, INPUT);
+  pinMode(Y_ACCS_WHISK, INPUT);
+  pinMode(X_ACCS_WHISK, INPUT);
+  pinMode(X_ACCS_FRY, INPUT);
   pinMode(LED_X, OUTPUT);
   pinMode(LED_Y, OUTPUT);
   Serial.println("we gucci");
@@ -198,6 +197,10 @@ void default_function() {
   //do nothing
 }
 void whisk_batter() {
+  int y = analogRead(Y_ACCS_WHISK);
+  int x = analogRead(X_ACCS_WHISK);
+  int total = x + y;
+
   //If x movement is detected
   if(x > 600){
     //Serial.println("x is high. It is: " + xAccs);
@@ -250,6 +253,7 @@ void whisk_batter() {
   }
 }
 void fry_pancake() {
+    int x = analogRead(X_ACCS_FRY);
       //If x movement is detected
     if(x > 550){
       //Serial.println("x is high. It is: " + xAccs);
@@ -301,7 +305,7 @@ void onMqttMessage(int messageSize, String payload) {
   if (payload == "fry game started") {
     currentFunction = fry_pancake;
   }
-  if payload == "game ended" {
+  if (payload == "game ended") {
     currentFunction = default_function;
   }
 

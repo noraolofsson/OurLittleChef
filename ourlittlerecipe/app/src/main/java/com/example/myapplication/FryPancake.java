@@ -19,6 +19,9 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 public class FryPancake extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener {
 
+    //Global State
+    private OurApplicationsGlobalState globalState;
+
     // Clickables
     private Button goback;
     private ImageView soundicon;
@@ -50,7 +53,8 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("Loki", "started the pancake activity");
         super.onCreate(savedInstanceState);
-        ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(this);
+        globalState = ((OurApplicationsGlobalState) getApplication());
+        globalState.setMessageReceivedListener(this);
         setContentView(R.layout.activity_frypancake);
 
         // Assigning up a lot of variables
@@ -76,7 +80,7 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
         setupStartCookingButton();
         setupSpatelClick();
 
-        ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(this);
+        globalState.setMessageReceivedListener(this);
     }
 
     private void setupSpatelClick() {
@@ -248,8 +252,9 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
 
     @Override
     protected void onDestroy() {
-        ((OurApplicationsGlobalState) getApplication()).disconnectFromMQTT();
-        ((OurApplicationsGlobalState) getApplication()).setMessageReceivedListener(null);
+        //globalState.disconnectFromMQTT(); //not sure when to run this. Either at every activity destroy (but then we have to run globalState.onCreate() on every activitys onCreate()) or just... never close the connection lol.
+        globalState.publish(globalState.pub_topic, "game ended");
+        globalState.setMessageReceivedListener(null);
         super.onDestroy();
         soundPool.release();
     }
