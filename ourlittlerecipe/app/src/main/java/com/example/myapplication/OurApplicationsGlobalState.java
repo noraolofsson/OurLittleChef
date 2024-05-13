@@ -19,6 +19,7 @@ public class OurApplicationsGlobalState extends Application {
     //MQTT
     //notera att det som används på mqtt brokern är broker.hivemq.com 8884
     final String MQTT_HOST = "tcp://mqtt-dashboard.com:1883";
+    //final String MQTT_HOST = "tcp://broker.emqx.io:1883";
     private static final String CLIENT_ID = "OurLittleChef";
     private MqttAndroidClient androidMqttClient;
     private IMqttToken token;
@@ -121,6 +122,10 @@ public class OurApplicationsGlobalState extends Application {
         }
     }
 
+    public void onTerminate() {
+        super.onTerminate();
+        disconnectFromMQTT(); //decided to run this when whole app is terminated
+    }
 
 
 }

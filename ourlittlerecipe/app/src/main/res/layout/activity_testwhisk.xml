@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#C9DFE9"
+
+    android:backgroundTint="#C9DFE9"
+    tools:context=".FryPancake">
+
+    <TextView
+        android:id="@+id/ardText"
+        android:layout_width="393dp"
+        android:layout_height="171dp"
+        android:layout_marginTop="1528dp"
+        android:text="Nothing for now"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.471"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/goback"
+        android:layout_width="105dp"
+        android:layout_height="40dp"
+        android:backgroundTint="#93AC98"
+        android:text="Return to main page"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <ImageView
+        android:id="@+id/soundicon"
+        android:layout_width="97dp"
+        android:layout_height="96dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/soundicon_foreground"
+        app:layout_constraintBottom_toTopOf="@+id/stekpanna"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/startCookingButton"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/stove"
+        android:layout_width="409dp"
+        android:layout_height="640dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/stove"
+        app:layout_constraintBottom_toTopOf="@+id/goback"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/startCookingButton" />
+
+    <ImageView
+        android:id="@+id/stekpanna"
+        android:layout_width="493dp"
+        android:layout_height="480dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/stekpanna_foreground"
+        app:layout_constraintBottom_toTopOf="@+id/goback"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.383"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <ImageView
+        android:id="@+id/spatel"
+        android:layout_width="210dp"
+        android:layout_height="408dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/spatel_front"
+        app:layout_constraintBottom_toTopOf="@+id/goback"
+        app:layout_constraintEnd_toEndOf="@+id/stekpanna"
+        app:layout_constraintHorizontal_bias="0.587"
+        app:layout_constraintStart_toStartOf="@+id/stekpanna"
+        app:layout_constraintTop_toTopOf="@+id/stekpanna"
+        app:layout_constraintVertical_bias="0.751" />
+
+    <ImageView
+        android:id="@+id/pale_pancake"
+        android:layout_width="218dp"
+        android:layout_height="227dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/pale_pancake_foreground"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/stekpanna"
+        app:layout_constraintEnd_toEndOf="@+id/stekpanna"
+        app:layout_constraintHorizontal_bias="0.52"
+        app:layout_constraintStart_toStartOf="@+id/stekpanna"
+        app:layout_constraintTop_toTopOf="@+id/stekpanna"
+        app:layout_constraintVertical_bias="0.323" />
+
+    <com.example.myapplication.PieCountdownView
+        android:id="@+id/pieView"
+        android:layout_width="77dp"
+        android:layout_height="121dp"
+        android:layout_centerInParent="true"
+        app:layout_constraintBottom_toTopOf="@+id/spatel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.079"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/startCookingButton"
+        app:layout_constraintVertical_bias="0.0" />
+
+
+    <Button
+        android:id="@+id/startCookingButton"
+        android:layout_width="200dp"
+        android:layout_height="80dp"
+        android:layout_centerInParent="true"
+        android:backgroundTint="#93AC98"
+        android:text="Start Cooking"
+        app:layout_constraintBottom_toTopOf="@+id/stekpanna"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.693" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
