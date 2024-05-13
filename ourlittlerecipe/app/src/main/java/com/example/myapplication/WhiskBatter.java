@@ -2,21 +2,20 @@ package com.example.myapplication;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Intent;
 import android.graphics.RectF;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Toast;
+import android.graphics.Path;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.nio.file.Path;
+//simport java.nio.file.Path;
 
 public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener {
     //Global State
@@ -47,13 +46,46 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
         setupGoBackButton();
         //setupWhiskStirring();
+        setupWhiskClick();
 
+        }
 
+    private void setupWhiskStirring() {
+        whisk.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!isStirring) {
+                    animateWhisk(whisk);
+                    isStirring = true;
+                }
+            }
+        });
+    }
 
+    private void animateWhisk(ImageView whisk) {
+        // Define the path for circular motion
+        Path path = new Path();
+        RectF oval = new RectF(this.whisk.getLeft() + 50, this.whisk.getTop() + 50, this.whisk.getRight() - 50, this.whisk.getBottom() - 50);
+        path.addArc(oval, 0, 360);
+
+        // Create an ObjectAnimator for rotation around the path
+        ObjectAnimator animator = ObjectAnimator.ofFloat(this.whisk, View.X, View.Y, path);
+        animator.setDuration(2000); // Set the duration of the animation
+        animator.setRepeatCount(ObjectAnimator.INFINITE); // Set it to repeat indefinitely
+        animator.setRepeatMode(ObjectAnimator.RESTART); // Restart the animation when it finishes
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                super.onAnimationEnd(animation);
+                isStirring = false;
+            }
+        });
+        animator.start();
     }
     private void setupWhiskClick() {
         whisk.setOnClickListener(view -> {
             Toast.makeText(WhiskBatter.this, "The batter is being stirred", Toast.LENGTH_SHORT).show();
+            animateWhisk(whisk);
         });
     }
 
@@ -65,23 +97,6 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
             }
         });
     }
-
-    private void animateWhisk(ImageView imageDisplay) {
-        float moveDistance = 200f;
-        whisk.animate()
-                .translationYBy(-moveDistance)
-                .setDuration(500)
-                .withEndAction(() -> whisk.animate()
-                        .translationYBy(moveDistance)
-                        .setDuration(500)
-                        .start())
-                .start();
-    }
-
-
-
-
-
 
     private void batterFinished() {
         Intent intent = new Intent(this, FryPancake.class);
