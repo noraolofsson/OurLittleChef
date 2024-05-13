@@ -73,6 +73,8 @@ unsigned long previousMillis = 0;
 int previouslyForward = 0;
 // Logic being that moving in a circle would create force in x axis then y then x again and so on.
 int count = 0;
+int ledSwapsInARow = 0;
+int lastLed = 0;
 
 void setup(){
   // Initialize serial and wait for port to open:
@@ -114,7 +116,6 @@ void loop(){
 
   (*currentFunction)();
 
-  delay(20);
 }
 
 void connect_to_wifi(){
@@ -200,24 +201,18 @@ void default_function(){
   // do nothing
 }
 void whisk_batter(){
+  if (!mqttClient.connected()){
+    connect_to_mqtt();
+  }
 
   int y = analogRead(Y_ACCS_WHISK);
   int x = analogRead(X_ACCS_WHISK);
   int total = x + y;
-  int ledSwapsInARow = 0;
-  int lastLed = 0;
 
   // If x movement is detected
   if (x > 600){
     // Serial.println("x is high. It is: " + xAccs);
     digitalWrite(LED_X, HIGH);
-    payload = "x movement";
-    Serial.print("Sending message to topic: ");
-    Serial.println(outTopic);
-    Serial.println(payload);
-    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.println(payload);
-    mqttClient.endMessage();
     if (lastLed == 10){
       ledSwapsInARow++;
     }
@@ -233,13 +228,6 @@ void whisk_batter(){
   // If y movement is detected
   if (y > 600){
     digitalWrite(LED_Y, HIGH);
-    payload = "y movement";
-    Serial.print("Sending message to topic: ");
-    Serial.println(outTopic);
-    Serial.println(payload);
-    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.println(payload);
-    mqttClient.endMessage();
     if (lastLed == 11){
       ledSwapsInARow++;
     }
@@ -251,6 +239,8 @@ void whisk_batter(){
   else{
     digitalWrite(LED_Y, LOW);
   }
+
+  Serial.println(ledSwapsInARow);
 
   if (ledSwapsInARow > 8 && total < 1200 && total > 900){
     payload = "circular movement";
@@ -324,6 +314,8 @@ void onMqttMessage(int messageSize){
 
   if (message == "whisk game started"){
     Serial.println(message);
+    ledSwapsInARow = 0;
+    lastLed = 0;
     currentFunction = whisk_batter;
 
   }

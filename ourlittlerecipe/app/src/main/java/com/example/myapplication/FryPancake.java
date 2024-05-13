@@ -247,6 +247,7 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
 
     @Override
     public void onMessageReceived(String message) {
+        Log.d("mqtt", "got a fry message");
         startCooking(imageDisplay);
     }
 
