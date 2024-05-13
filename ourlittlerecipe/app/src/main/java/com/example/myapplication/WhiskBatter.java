@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -44,6 +45,11 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
 
     }
+    private void setupWhiskClick() {
+        whisk.setOnClickListener(view -> {
+            Toast.makeText(WhiskBatter.this, "The batter is being stirred", Toast.LENGTH_SHORT).show();
+        });
+    }
 
     private void setupGoBackButton() {
         goback.setOnClickListener(new View.OnClickListener() {
@@ -54,58 +60,20 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
         });
     }
 
-    /*private void animated whisk(imageView imageDisplay){
-
-        //whisk.animate()
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Path path = new Path();
-            path.arcTo(0f, 0f, 1000f, 1000f, 270f, -180f, true);
-            ObjectAnimator animator = ObjectAnimator.ofFloat(whisk, View.X, View.Y, path);
-            animator.setDuration(2000);
-            animator.start();
-        } else {
-            // Create animator without using curved path
-        } */
-    /*private void setupWhiskStirring() {
-        whisk.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (!isStirring) {
-                    animateWhisk();
-                    isStirring = true;
-                } else {
-                    // Stop the animation or perform any other action if already stirring
-                }
-            }
-        });
+    private void animateWhisk(ImageView imageDisplay) {
+        float moveDistance = 200f;
+        whisk.animate()
+                .translationYBy(-moveDistance)
+                .setDuration(500)
+                .withEndAction(() -> whisk.animate()
+                        .translationYBy(moveDistance)
+                        .setDuration(500)
+                        .start())
+                .start();
     }
 
-    private void animateWhisk() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            RectF oval = new RectF(0f, 0f, 1000f, 1000f); // Define the oval shape
-            Path path = Path.ofArc(oval, 270f, -180f); // Define the arc
 
-            ObjectAnimator translationXAnimator = ObjectAnimator.ofFloat(whisk, View.TRANSLATION_X, View.TRANSLATION_Y, path);
-            ObjectAnimator translationYAnimator = ObjectAnimator.ofFloat(whisk, View.TRANSLATION_Y, path);
 
-            AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.playTogether(translationXAnimator, translationYAnimator);
-            animatorSet.setDuration(2000);
-            animatorSet.start();
-
-            animatorSet.addListener(new AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    super.onAnimationEnd(animation);
-                    isStirring = false; // Reset stirring status after animation ends
-                    batterFinished(); // Perform action after stirring is complete
-                }
-            });
-        } else {
-            // Create animator without using curved path
-        }
-    } */
 
 
 
