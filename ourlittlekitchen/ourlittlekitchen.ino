@@ -182,7 +182,7 @@ void subscribe_to_topic(){
   // subscribe to a topic
   // the second parameter sets the QoS of the subscription,
   // the the library supports subscribing at QoS 0, 1, or 2
-  int subscribeQos = 1;
+  int subscribeQos = 0;
 
   mqttClient.subscribe(inTopic, subscribeQos);
 
@@ -244,7 +244,7 @@ void whisk_batter(){
     digitalWrite(LED_Y, LOW);
   }
 
-  if (ledSwapsInARow > 8 && total < 1200 && total > 900){
+  if (ledSwapsInARow > 2 && total < 1200 && total > 900){
     payload = "circular movement";
     Serial.print("Sending message to topic: ");
     Serial.println(outTopic);
@@ -252,6 +252,7 @@ void whisk_batter(){
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
     mqttClient.println(payload);
     mqttClient.endMessage();
+    ledSwapsInARow = 0;
   }
 }
 
@@ -321,10 +322,6 @@ void add_batter(){
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
     mqttClient.println(payload);
     mqttClient.endMessage();
-    count = 0;
-    timestamp = millis();
-    Serial.println("Time to fry!");
-    currentFunction = fry_pancake;
   }
   else{
     digitalWrite(LED_Y, LOW);
@@ -347,6 +344,12 @@ void onMqttMessage(int messageSize){
 
   }
   if (message == "fry game started"){
+    Serial.println(message);
+    count = 0;
+    timestamp = millis();
+    currentFunction = fry_pancake;
+  }
+  if (message == "add batter"){
     Serial.println(message);
     currentFunction = add_batter;
   }
