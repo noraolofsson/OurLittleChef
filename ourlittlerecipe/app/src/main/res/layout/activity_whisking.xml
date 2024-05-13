@@ -23,16 +23,15 @@
 
     <Button
         android:id="@+id/goback"
-        android:layout_width="129dp"
-        android:layout_height="59dp"
-        android:backgroundTint="#38479E"
-        android:text="Return "
+        android:layout_width="105dp"
+        android:layout_height="40dp"
+        android:backgroundTint="#93AC98"
+        android:text="Return to main page"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.932" />
+        app:layout_constraintVertical_bias="0.946" />
 
     <ImageView
         android:id="@+id/whiskbatter"
@@ -41,9 +40,10 @@
         android:src="@mipmap/whiskbatter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.454"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.532" />
+        app:layout_constraintVertical_bias="0.619" />
 
     <ImageView
         android:id="@+id/whisk"
@@ -52,8 +52,8 @@
         android:src="@mipmap/whisk"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.176"
+        app:layout_constraintHorizontal_bias="0.19"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.235" />
+        app:layout_constraintVertical_bias="0.343" />
 </androidx.constraintlayout.widget.ConstraintLayout>
