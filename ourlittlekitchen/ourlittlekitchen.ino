@@ -6,7 +6,7 @@
   When a message is received it prints the message to the Serial Monitor,
   it uses the callback functionality of the library.
 
-  It also demonstrates how to set the will message, get/set QoS, 
+  It also demonstrates how to set the will message, get/set QoS,
   duplicate and retain values of messages.
 
   The circuit:
@@ -17,66 +17,67 @@
 
 #include <ArduinoMqttClient.h>
 #if defined(ARDUINO_SAMD_MKRWIFI1010) || defined(ARDUINO_SAMD_NANO_33_IOT) || defined(ARDUINO_AVR_UNO_WIFI_REV2)
-  #include <WiFiNINA.h>
+#include <WiFiNINA.h>
 #elif defined(ARDUINO_SAMD_MKR1000)
-  #include <WiFi101.h>
+#include <WiFi101.h>
 #elif defined(ARDUINO_ARCH_ESP8266)
-  #include <ESP8266WiFi.h>
+#include <ESP8266WiFi.h>
 #elif defined(ARDUINO_PORTENTA_H7_M7) || defined(ARDUINO_NICLA_VISION) || defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_GIGA) || defined(ARDUINO_OPTA)
-  #include <WiFi.h>
+#include <WiFi.h>
 #elif defined(ARDUINO_PORTENTA_C33)
-  #include <WiFiC3.h>
+#include <WiFiC3.h>
 #elif defined(ARDUINO_UNOR4_WIFI)
-  #include <WiFiS3.h>
+#include <WiFiS3.h>
 #endif
 
 //------------- OUR CONSTANTS ------------
 
-#define LED_X   11
-#define LED_Y   10
-#define Y_ACCS_WHISK  A0
-#define X_ACCS_WHISK  A1
-#define FLIP        A2
-#define X_ACCS_FRY  A3
+#define LED_X 11
+#define LED_Y 10
+#define Y_ACCS_WHISK A0
+#define X_ACCS_WHISK A1
+#define FLIP A2
+#define X_ACCS_FRY A3
 
-//#include "arduino_secrets.h" denna hittades inte när jag kör koden så jag lägger in det manuelltyy
+// #include "arduino_secrets.h" denna hittades inte när jag kör koden så jag lägger in det manuelltyy
 ///////please enter your sensitive data in the Secret tab/arduino_secrets.h
 
-//char ssid[] = SECRET_SSID;    // your network SSID (name)
-//char pass[] = SECRET_PASS; 
-//När detta fungerar så kan vi ta bort raderna nedan
-char ssid[] = "VR-Lab";    // your network SSID (name)
-char pass[] = "wifivrlab1";    // your network password (use for WPA, or use as key for WEP)
+// char ssid[] = SECRET_SSID;    // your network SSID (name)
+// char pass[] = SECRET_PASS;
+// När detta fungerar så kan vi ta bort raderna nedan
+char ssid[] = "VR-Lab";     // your network SSID (name)
+char pass[] = "wifivrlab1"; // your network password (use for WPA, or use as key for WEP)
+// char ssid[] = "Filips iPhone (2)";     // your network SSID (name)
+// char pass[] = "loggainnu"; // your network password (use for WPA, or use as key for WEP)
 
 // To connect with SSL/TLS:
 // 1) Change WiFiClient to WiFiSSLClient.
 // 2) Change port value from 1883 to 8883.
-// 3) Change broker value to a server with a known SSL/TLS root certificate 
+// 3) Change broker value to a server with a known SSL/TLS root certificate
 //    flashed in the WiFi module.
 
 WiFiClient wifiClient;
 MqttClient mqttClient(wifiClient);
 
-const char broker[]    = "broker.hivemq.com";
-int        port        = 1883;
+const char broker[] = "broker.hivemq.com";
+int port = 1883;
 const char willTopic[] = "arduino/will";
-const char inTopic[]   = "mamn01/LOKI/android";
-const char outTopic[]  = "mamn01/LOKI/arduino";
+const char inTopic[] = "mamn01/LOKI/android";
+const char outTopic[] = "mamn01/LOKI/arduino";
 
 const long interval = 10000;
 unsigned long previousMillis = 0;
 
-
-//Keeps track of x or y was the last sensor to go over a threshold
+// Keeps track of x or y was the last sensor to go over a threshold
 int previouslyForward = 0;
-//Logic being that moving in a circle would create force in x axis then y then x again and so on.
+// Logic being that moving in a circle would create force in x axis then y then x again and so on.
 int count = 0;
 
-
-void setup() {
-  //Initialize serial and wait for port to open:
+void setup(){
+  // Initialize serial and wait for port to open:
   Serial.begin(9600);
-  while (!Serial) {
+  while (!Serial)
+  {
     ; // wait for serial port to connect. Needed for native USB port only
   }
 
@@ -102,7 +103,7 @@ int timestamp = millis();
 typedef void (*FunctionPointer)();
 FunctionPointer currentFunction = default_function;
 
-void loop() {
+void loop(){
   // call poll() regularly to allow the library to receive MQTT messages and
   // send MQTT keep alives which avoids being disconnected by the broker
   mqttClient.poll();
@@ -111,14 +112,13 @@ void loop() {
   // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
 
   (*currentFunction)();
-
 }
 
-void connect_to_wifi() {
-    // attempt to connect to WiFi network:
-  Serial.print("Attempting to connect to WPA SSID: ");
+void connect_to_wifi(){
+  // attempt to connect to WiFi network:
+  Serial.println("Attempting to connect to WPA SSID: ");
   Serial.println(ssid);
-  while (WiFi.begin(ssid, pass) != WL_CONNECTED) {
+  while (WiFi.begin(ssid, pass) != WL_CONNECTED){
     // failed, retry
     Serial.print(".");
     delay(5000);
@@ -126,7 +126,7 @@ void connect_to_wifi() {
   Serial.println("You're connected to the network");
   Serial.println();
 }
-void connect_to_mqtt() {
+void connect_to_mqtt(){
   // You can provide a unique client ID, if not set the library uses Arduino-millis()
   // Each client must have a unique client ID
   // mqttClient.setId("clientId");
@@ -145,27 +145,28 @@ void connect_to_mqtt() {
   int willQos = 1;
 
   mqttClient.beginWill(willTopic, willPayload.length(), willRetain, willQos);
-  mqttClient.print(willPayload);
+  mqttClient.println(willPayload);
   mqttClient.endWill();
 
-  Serial.print("Attempting to connect to the MQTT broker: ");
+  Serial.println("Attempting to connect to the MQTT broker: ");
   Serial.println(broker);
 
-  if (!mqttClient.connect(broker, port)) {
-    Serial.print("MQTT connection failed! Error code = ");
+  if (!mqttClient.connect(broker, port)){
+    Serial.println("MQTT connection failed! Error code = ");
     Serial.println(mqttClient.connectError());
 
-    while (1);
+    while (1)
+      ;
   }
 
   Serial.println("You're connected to the MQTT broker!");
   Serial.println();
 }
-void subscribe_to_topic() {
+void subscribe_to_topic(){
   // set the message receive callback
   mqttClient.onMessage(onMqttMessage);
 
-  Serial.print("Subscribing to topic: ");
+  Serial.println("Subscribing to topic: ");
   Serial.println(inTopic);
   Serial.println();
 
@@ -183,7 +184,8 @@ void subscribe_to_topic() {
   Serial.println(inTopic);
   Serial.println();
 }
-void setup_pins() {
+
+void setup_pins(){
   Serial.begin(9600);
   pinMode(Y_ACCS_WHISK, INPUT);
   pinMode(X_ACCS_WHISK, INPUT);
@@ -193,52 +195,59 @@ void setup_pins() {
   Serial.println("we gucci");
 }
 
-void default_function() {
-  //do nothing
+void default_function(){
+  // do nothing
 }
-void whisk_batter() {
+void whisk_batter(){
+
   int y = analogRead(Y_ACCS_WHISK);
   int x = analogRead(X_ACCS_WHISK);
   int total = x + y;
+  int ledSwapsInARow = 0;
+  int lastLed = 0;
 
-  //If x movement is detected
-  if(x > 600){
-    //Serial.println("x is high. It is: " + xAccs);
+  // If x movement is detected
+  if (x > 600){
+    // Serial.println("x is high. It is: " + xAccs);
     digitalWrite(LED_X, HIGH);
     payload = "x movement";
     Serial.print("Sending message to topic: ");
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
+    mqttClient.println(payload);
     mqttClient.endMessage();
     if (lastLed == 10){
       ledSwapsInARow++;
-    } else {
+    }
+    else{
       ledSwapsInARow = 0;
     }
     lastLed = 11;
-    } else {
-      digitalWrite(LED_X, LOW);
-    }
+  }
+  else{
+    digitalWrite(LED_X, LOW);
+  }
 
-  //If y movement is detected
-  if(y > 600){
+  // If y movement is detected
+  if (y > 600){
     digitalWrite(LED_Y, HIGH);
     payload = "y movement";
     Serial.print("Sending message to topic: ");
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
-    mqttClient.endMessage();  
+    mqttClient.println(payload);
+    mqttClient.endMessage();
     if (lastLed == 11){
       ledSwapsInARow++;
-    } else {
+    }
+    else{
       ledSwapsInARow = 0;
     }
-    lastLed = 10;  
-  } else {
+    lastLed = 10;
+  }
+  else{
     digitalWrite(LED_Y, LOW);
   }
 
@@ -248,88 +257,75 @@ void whisk_batter() {
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
-    mqttClient.endMessage();  
+    mqttClient.println(payload);
+    mqttClient.endMessage();
   }
 }
-void fry_pancake() {
-    int x = analogRead(X_ACCS_FRY);
-      //If x movement is detected
-    if(x > 550){
-      //Serial.println("x is high. It is: " + xAccs);
-      digitalWrite(LED_Y, LOW);
-      digitalWrite(LED_X, HIGH);
-      if (millis() - timestamp < 1000){
-        if (previouslyForward == 0) {
-          count = count + 1;
-        }
-      } else {
-        count = 0;
-      }
-      previouslyForward = 1;
-      timestamp = millis();
-    }
+void fry_pancake(){
+  int x = analogRead(X_ACCS_FRY);
+  // If x movement is detected
 
-    if(x < 450){
-      //Serial.println("x is high. It is: " + xAccs);
-      digitalWrite(LED_X, LOW);
-      if (millis() - timestamp < 1000){
-        if (previouslyForward == 1){
+  if (x > 550){
+    // Serial.println("x is high. It is: " + xAccs);
+    digitalWrite(LED_Y, LOW);
+    digitalWrite(LED_X, HIGH);
+    if (millis() - timestamp < 1000){
+      if (previouslyForward == 0){
         count = count + 1;
-        } 
-      } else {
-        count = 0;
       }
-      previouslyForward = 0;
-      timestamp = millis();
-    } 
-
-    if (count > 4) {
-      payload = "they do be cookin tho";
-      digitalWrite(LED_Y, HIGH);
-      Serial.print("Sending message to topic: ");
-      Serial.println(outTopic);
-      Serial.println(payload);
-      mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-      mqttClient.print(payload);
-      mqttClient.endMessage();
+    }
+    else{
       count = 0;
-    } 
+    }
+    previouslyForward = 1;
+    timestamp = millis();
+  }
+
+  if (x < 450)
+  {
+    // Serial.println("x is high. It is: " + xAccs);
+    digitalWrite(LED_X, LOW);
+    if (millis() - timestamp < 1000){
+      if (previouslyForward == 1){
+        count = count + 1;
+      }
+    }
+    else{
+      count = 0;
+    }
+    previouslyForward = 0;
+    timestamp = millis();
+  }
+
+  if (count > 4){
+    payload = "they do be cookin tho";
+    digitalWrite(LED_Y, HIGH);
+    Serial.print("Sending message to topic: ");
+    Serial.println(outTopic);
+    Serial.println(payload);
+    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
+    mqttClient.println(payload);
+    mqttClient.endMessage();
+    count = 0;
+  }
 }
 
-void onMqttMessage(int messageSize, String payload) {
+void onMqttMessage(int messageSize){
+  String message;
+  for (int i = 0; i < messageSize; i++) {
+    message += (char)mqttClient.read();
+  }
+  Serial.println("new message");
+  Serial.println(message);
 
-  if (payload == "whisk game started") {
+  if (message == "whisk game started"){
     currentFunction = whisk_batter;
-  } 
-  if (payload == "fry game started") {
+
+  }
+  if (message == "fry game started"){
     currentFunction = fry_pancake;
   }
-  if (payload == "game ended") {
+  if (message == "game ended"){
     currentFunction = default_function;
   }
-
-  // we received a message, print out the topic and contents
-  Serial.print("Received a message with topic '");
-  Serial.print(mqttClient.messageTopic());
-  Serial.print("', duplicate = ");
-  Serial.print(mqttClient.messageDup() ? "true" : "false");
-  Serial.print(", QoS = ");
-  Serial.print(mqttClient.messageQoS());
-  Serial.print(", retained = ");
-  Serial.print(mqttClient.messageRetain() ? "true" : "false");
-  Serial.print("', length ");
-  Serial.print(messageSize);
-  Serial.println(" bytes:");
-
-  // use the Stream interface to print the contents
-  while (mqttClient.available()) {
-    Serial.print((char)mqttClient.read());
-  }
-  Serial.println();
 }
-
-
-
-
-
