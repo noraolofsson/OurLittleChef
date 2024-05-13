@@ -35,7 +35,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
         goback = findViewById(R.id.goback);
         whisk = findViewById(R.id.whisk);
-        imageDisplay = findViewById(R.id.whisk);
+        //imageDisplay = findViewById(R.id.whisk);
 
 
         setupGoBackButton();

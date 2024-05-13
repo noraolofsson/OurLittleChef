@@ -10,7 +10,7 @@
         android:id="@+id/goback"
         android:layout_width="129dp"
         android:layout_height="59dp"
-        android:backgroundTint="#b8d8be"
+        android:backgroundTint="#38479E"
         android:text="Return "
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -21,9 +21,9 @@
 
     <ImageView
         android:id="@+id/whiskbatter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@mipmap/whiskBatter"
+        android:layout_width="384dp"
+        android:layout_height="480dp"
+        android:src="@mipmap/whiskbatter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
