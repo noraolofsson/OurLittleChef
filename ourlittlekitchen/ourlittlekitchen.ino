@@ -240,8 +240,6 @@ void whisk_batter(){
     digitalWrite(LED_Y, LOW);
   }
 
-  Serial.println(ledSwapsInARow);
-
   if (ledSwapsInARow > 8 && total < 1200 && total > 900){
     payload = "circular movement";
     Serial.print("Sending message to topic: ");
@@ -302,6 +300,7 @@ void fry_pancake(){
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
     mqttClient.println(payload);
     mqttClient.endMessage();
+    Serial.print("Sent");
     count = 0;
   }
 }
