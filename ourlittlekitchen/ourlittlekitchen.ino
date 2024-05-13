@@ -116,7 +116,7 @@ void loop(){
 
 void connect_to_wifi(){
   // attempt to connect to WiFi network:
-  Serial.print("Attempting to connect to WPA SSID: ");
+  Serial.println("Attempting to connect to WPA SSID: ");
   Serial.println(ssid);
   while (WiFi.begin(ssid, pass) != WL_CONNECTED){
     // failed, retry
@@ -145,14 +145,14 @@ void connect_to_mqtt(){
   int willQos = 1;
 
   mqttClient.beginWill(willTopic, willPayload.length(), willRetain, willQos);
-  mqttClient.print(willPayload);
+  mqttClient.println(willPayload);
   mqttClient.endWill();
 
-  Serial.print("Attempting to connect to the MQTT broker: ");
+  Serial.println("Attempting to connect to the MQTT broker: ");
   Serial.println(broker);
 
   if (!mqttClient.connect(broker, port)){
-    Serial.print("MQTT connection failed! Error code = ");
+    Serial.println("MQTT connection failed! Error code = ");
     Serial.println(mqttClient.connectError());
 
     while (1)
@@ -166,7 +166,7 @@ void subscribe_to_topic(){
   // set the message receive callback
   mqttClient.onMessage(onMqttMessage);
 
-  Serial.print("Subscribing to topic: ");
+  Serial.println("Subscribing to topic: ");
   Serial.println(inTopic);
   Serial.println();
 
@@ -215,7 +215,7 @@ void whisk_batter(){
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
+    mqttClient.println(payload);
     mqttClient.endMessage();
     if (lastLed == 10){
       ledSwapsInARow++;
@@ -237,7 +237,7 @@ void whisk_batter(){
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
+    mqttClient.println(payload);
     mqttClient.endMessage();
     if (lastLed == 11){
       ledSwapsInARow++;
@@ -257,7 +257,7 @@ void whisk_batter(){
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
+    mqttClient.println(payload);
     mqttClient.endMessage();
   }
 }
@@ -304,7 +304,7 @@ void fry_pancake(){
     Serial.println(outTopic);
     Serial.println(payload);
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
-    mqttClient.print(payload);
+    mqttClient.println(payload);
     mqttClient.endMessage();
     count = 0;
   }
@@ -315,12 +315,11 @@ void onMqttMessage(int messageSize){
   for (int i = 0; i < messageSize; i++) {
     message += (char)mqttClient.read();
   }
-  Serial.print("new message");
-  Serial.print(message);
+  Serial.println("new message");
+  Serial.println(message);
 
   if (message == "whisk game started"){
     currentFunction = whisk_batter;
-      Serial.print("wow works");
 
   }
   if (message == "fry game started"){
