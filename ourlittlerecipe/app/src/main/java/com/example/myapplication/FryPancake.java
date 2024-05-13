@@ -252,7 +252,7 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
 
     @Override
     protected void onDestroy() {
-        //globalState.disconnectFromMQTT(); //not sure when to run this. Either at every activity destroy (but then we have to run globalState.onCreate() on every activitys onCreate()) or just... never close the connection lol.
+        //globalState.disconnectFromMQTT(); //this is ran when the whole app is terminated instead (check ourappglobstate)
         globalState.publish(globalState.pub_topic, "game ended");
         globalState.setMessageReceivedListener(null);
         super.onDestroy();

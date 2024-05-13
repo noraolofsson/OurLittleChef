@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.RectF;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -18,7 +19,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.nio.file.Path;
 
 public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener {
+    //Global State
     private OurApplicationsGlobalState globalState;
+
+    // Clickables
     private Button goback;
     private ImageView whisk;
     private ImageView imageDisplay;
@@ -29,6 +33,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Log.d("Loki", "started the whisk activity");
         super.onCreate(savedInstanceState);
         globalState = ((OurApplicationsGlobalState) getApplication());
         globalState.setMessageReceivedListener(this);
@@ -36,6 +41,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
         goback = findViewById(R.id.goback);
         whisk = findViewById(R.id.whisk);
+        //startCookingButton = findViewById(R.id.startCookingButton);
         //imageDisplay = findViewById(R.id.whisk);
 
 
@@ -86,6 +92,15 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
     @Override
     public void onMessageReceived(String message) {
 
+    }
+
+    @Override
+    protected void onDestroy() {
+        //disconnectFromMQTT(); //decided to run this when whole app is terminated
+        globalState.publish(globalState.pub_topic, "game ended");
+        globalState.setMessageReceivedListener(null);
+        super.onDestroy();
+        //soundPool.release();
     }
 
 }
