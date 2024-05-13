@@ -58,14 +58,48 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
             @Override
             public void onClick(View v) {
                     animateWhisk();
-                    if (whiskcounter == 5) {
+                    /*if (whiskcounter == 5) {
                         batterFinished();
-                    }
+                    }*/
             }
         });
     }
 
+
     private void animateWhisk() {
+
+        // Calculate the center of the circular path
+        float centerX = bowl.getX() + ((float) bowl.getWidth())/4;
+        float centerY = bowl.getY() + ((float) bowl.getHeight())/4;
+
+        // Define the path for circular motion, centered around the whisk
+        Path path = new Path();
+        path.addCircle(centerX, centerY, 250, Path.Direction.CW); // Add circle with radius 50
+
+        // Create an ObjectAnimator for rotation around the path
+        ObjectAnimator animator = ObjectAnimator.ofFloat(whisk, "x", "y", path);
+        animator.setDuration(250); // Set the duration of the animation
+        animator.setRepeatCount(1); // Set it to repeat indefinitely
+        animator.setRepeatMode(ObjectAnimator.RESTART); // Restart the animation when it finishes
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                super.onAnimationEnd(animation);
+                isStirring = false;
+            }
+        });
+        animator.start();
+        path.moveTo(centerX, centerY); // Move to the center
+        whiskcounter++;
+    }
+
+
+/*
+    private void animateWhisk() {
+        // Calculate the center of the circular path
+        float centerX = whisk.getX() + whisk.getWidth() / 2f;
+        float centerY = whisk.getY() + whisk.getHeight() / 2f;
+
         // Define the path for circular motion
         Path path = new Path();
         RectF oval = new RectF(this.whisk.getLeft() + 20, this.whisk.getTop() + 20, this.whisk.getRight() - 20, this.whisk.getBottom() - 20);
@@ -86,6 +120,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
         animator.start();
         whiskcounter++;
     }
+*/
 
 
     private void setupGoBackButton() {
@@ -107,7 +142,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
     public void onMessageReceived(String message) {
         animateWhisk();
         if (whiskcounter == 11) {
-            batterFinished();
+            //batterFinished();
         }
     }
 
