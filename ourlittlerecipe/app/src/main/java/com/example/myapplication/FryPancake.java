@@ -17,7 +17,7 @@ import android.widget.Toast;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-public class FryPancake extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener {
+public class FryPancake extends OurActivities implements OurApplicationsGlobalState.MessageReceivedListener {
 
     //Global State
     private OurApplicationsGlobalState globalState;
@@ -53,7 +53,7 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("Loki", "started the pancake activity");
         super.onCreate(savedInstanceState);
-        globalState = ((OurApplicationsGlobalState) getApplication());
+        globalState = super.globalState;
         globalState.setMessageReceivedListener(this);
         setContentView(R.layout.activity_frypancake);
 
@@ -157,6 +157,7 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
                 soundPool.release();
                 mediaPlayer.stop();
                 finish();
+
             }
         });
     }
@@ -275,8 +276,6 @@ public class FryPancake extends AppCompatActivity implements OurApplicationsGlob
     @Override
     protected void onDestroy() {
         //globalState.disconnectFromMQTT(); //this is ran when the whole app is terminated instead (check ourappglobstate)
-        globalState.publish(globalState.pub_topic, "game ended");
-        globalState.setMessageReceivedListener(null);
         super.onDestroy();
         soundPool.release();
     }

@@ -16,7 +16,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 //simport java.nio.file.Path;
 
-public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlobalState.MessageReceivedListener {
+public class WhiskBatter extends OurActivities implements OurApplicationsGlobalState.MessageReceivedListener {
     //Global State
     private OurApplicationsGlobalState globalState;
 
@@ -41,7 +41,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
     protected void onCreate(Bundle savedInstanceState) {
         Log.d("Loki", "started the whisk activity");
         super.onCreate(savedInstanceState);
-        globalState = ((OurApplicationsGlobalState) getApplication());
+        globalState = super.globalState;
         globalState.setMessageReceivedListener(this);
         setContentView(R.layout.activity_whisking);
 
@@ -80,9 +80,9 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
             @Override
             public void onClick(View v) {
                 animateWhisk();
-                    /*if (whiskcounter == 5) {
+                if (whiskcounter == 5) {
                         batterFinished();
-                    }*/
+                }
             }
         });
     }
@@ -125,7 +125,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
     }
 
     private void batterFinished() {
-        Intent intent = new Intent(this, FryPancake.class);
+        Intent intent = new Intent(this, FinishedWhisking.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
     }
@@ -135,7 +135,7 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
         if (startedCooking) {
             animateWhisk();
             if (whiskcounter == 11) {
-                //batterFinished();
+                batterFinished();
             }
         }
     }
@@ -143,8 +143,6 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
     @Override
     protected void onDestroy() {
         //disconnectFromMQTT(); //decided to run this when whole app is terminated
-        globalState.publish(globalState.pub_topic, "game ended");
-        globalState.setMessageReceivedListener(null);
         super.onDestroy();
         //soundPool.release();
     }

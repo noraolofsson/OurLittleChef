@@ -9,10 +9,10 @@
 
     <TextView
         android:id="@+id/textView"
-        android:layout_width="390dp"
-        android:layout_height="92dp"
+        android:layout_width="361dp"
+        android:layout_height="81dp"
         android:fontFamily="@font/akaya_telivigala"
-        android:text="The pancake is Done!"
+        android:text="The pancake is done!"
         android:textSize="40sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

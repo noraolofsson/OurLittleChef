@@ -29,6 +29,9 @@
             android:name=".FinishedFrying"
             android:exported="false" />
         <activity
+            android:name=".FinishedWhisking"
+            android:exported="false" />
+        <activity
             android:name=".TheGame"
             android:exported="false" />
         <activity
