@@ -60,10 +60,11 @@ WiFiClient wifiClient;
 MqttClient mqttClient(wifiClient);
 
 const char broker[] = "broker.hivemq.com";
+//const char broker[] = "broker.emqx.io";
 int port = 1883;
 const char willTopic[] = "arduino/will";
-const char inTopic[] = "mamn01/LOKI/android";
-const char outTopic[] = "mamn01/LOKI/arduino";
+const char inTopic[] = "lokiAn";
+const char outTopic[] = "lokiAr";
 
 const long interval = 10000;
 unsigned long previousMillis = 0;
@@ -98,20 +99,22 @@ bool dup = false;
 
 String payload;
 
-int timestamp = millis();
+long timestamp = millis();
 
 typedef void (*FunctionPointer)();
 FunctionPointer currentFunction = default_function;
 
 void loop(){
+
   // call poll() regularly to allow the library to receive MQTT messages and
   // send MQTT keep alives which avoids being disconnected by the broker
   mqttClient.poll();
-
   // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
   // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
 
   (*currentFunction)();
+
+  delay(20);
 }
 
 void connect_to_wifi(){
@@ -154,9 +157,7 @@ void connect_to_mqtt(){
   if (!mqttClient.connect(broker, port)){
     Serial.println("MQTT connection failed! Error code = ");
     Serial.println(mqttClient.connectError());
-
-    while (1)
-      ;
+    while (1);
   }
 
   Serial.println("You're connected to the MQTT broker!");
@@ -263,6 +264,9 @@ void whisk_batter(){
 }
 void fry_pancake(){
   int x = analogRead(X_ACCS_FRY);
+  if (!mqttClient.connected()){
+    connect_to_mqtt();
+  }
   // If x movement is detected
 
   if (x > 550){
@@ -297,6 +301,7 @@ void fry_pancake(){
     timestamp = millis();
   }
 
+  
   if (count > 4){
     payload = "they do be cookin tho";
     digitalWrite(LED_Y, HIGH);
@@ -316,16 +321,19 @@ void onMqttMessage(int messageSize){
     message += (char)mqttClient.read();
   }
   Serial.println("new message");
-  Serial.println(message);
 
   if (message == "whisk game started"){
+    Serial.println(message);
     currentFunction = whisk_batter;
 
   }
   if (message == "fry game started"){
+    Serial.println(message);
+    timestamp = millis();
     currentFunction = fry_pancake;
   }
   if (message == "game ended"){
+    Serial.println(message);
     currentFunction = default_function;
   }
 }
