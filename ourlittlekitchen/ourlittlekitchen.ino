@@ -252,6 +252,7 @@ void whisk_batter(){
     mqttClient.endMessage();
   }
 }
+
 void fry_pancake(){
   int x = analogRead(X_ACCS_FRY);
   if (!mqttClient.connected()){
@@ -305,6 +306,34 @@ void fry_pancake(){
   }
 }
 
+
+void add_batter(){
+  int tiltState = 0;
+  tiltState = digitalRead(FLIP);
+
+  if (!mqttClient.connected()){
+    connect_to_mqtt();
+  }
+  if (tiltState == LOW) {
+    payload = "they do be tilted tho";
+    digitalWrite(LED_Y, HIGH);
+    Serial.print("Sending message to topic: ");
+    Serial.println(outTopic);
+    Serial.println(payload);
+    mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
+    mqttClient.println(payload);
+    mqttClient.endMessage();
+    count = 0;
+    timestamp = millis();
+    Serial.println("Time to fry!");
+    currentFunction = fry_pancake;
+  }
+  else{
+    digitalWrite(LED_Y, LOW);
+  }
+}
+
+
 void onMqttMessage(int messageSize){
   String message;
   for (int i = 0; i < messageSize; i++) {
@@ -321,8 +350,7 @@ void onMqttMessage(int messageSize){
   }
   if (message == "fry game started"){
     Serial.println(message);
-    timestamp = millis();
-    currentFunction = fry_pancake;
+    currentFunction = add_batter;
   }
   if (message == "game ended"){
     Serial.println(message);
