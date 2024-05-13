@@ -8,23 +8,22 @@
 
     <Button
         android:id="@+id/goback"
-        android:layout_width="105dp"
-        android:layout_height="40dp"
-        android:background="#93AC98"
-        android:backgroundTint="#93AC98"
-        android:text="Return"
+        android:layout_width="129dp"
+        android:layout_height="59dp"
+        android:backgroundTint="#b8d8be"
+        android:text="Return "
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.868" />
+        app:layout_constraintVertical_bias="0.932" />
 
     <ImageView
         android:id="@+id/whiskbatter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@mipmap/whiskbatter"
+        android:src="@mipmap/whiskBatter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

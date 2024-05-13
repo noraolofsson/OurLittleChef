@@ -27,7 +27,7 @@ public class TheGame extends AppCompatActivity {
         startWhiskingImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // launchWhiskBatter(v);
+                launchWhiskBatter(v);
             }
         });
 
@@ -53,12 +53,12 @@ public class TheGame extends AppCompatActivity {
         startActivity(i);
     }
 
-    /*
-     * public void launchWhiskBatter(View view) {
-     * globalState.publish(globalState.pub_topic,"whisk game started");
-     * Intent i = new Intent(this, WhiskBatter.class);
-     * startActivity(i);
-     * }
-     */
+
+     public void launchWhiskBatter(View view) {
+     globalState.publish(globalState.pub_topic,"whisk game started");
+     Intent i = new Intent(this, WhiskBatter.class);
+     startActivity(i);
+     }
+
 
 }
