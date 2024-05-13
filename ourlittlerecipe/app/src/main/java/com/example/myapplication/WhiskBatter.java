@@ -24,8 +24,11 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
     // Clickables
     private Button goback;
     private ImageView whisk;
+    private ImageView bowl;
     private ImageView imageDisplay;
     private boolean isStirring = false;
+
+    private int whiskcounter;
 
 
 
@@ -40,38 +43,38 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
         goback = findViewById(R.id.goback);
         whisk = findViewById(R.id.whisk);
+        bowl = findViewById(R.id.whiskbatter);
+        whiskcounter = 0;
         //startCookingButton = findViewById(R.id.startCookingButton);
         //imageDisplay = findViewById(R.id.whisk);
 
-
         setupGoBackButton();
-        //setupWhiskStirring();
         setupWhiskClick();
 
         }
 
-    private void setupWhiskStirring() {
-        whisk.setOnClickListener(new View.OnClickListener() {
+    private void setupWhiskClick() {
+        bowl.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!isStirring) {
-                    animateWhisk(whisk);
-                    isStirring = true;
-                }
+                    animateWhisk();
+                    if (whiskcounter == 5) {
+                        batterFinished();
+                    }
             }
         });
     }
 
-    private void animateWhisk(ImageView whisk) {
+    private void animateWhisk() {
         // Define the path for circular motion
         Path path = new Path();
-        RectF oval = new RectF(this.whisk.getLeft() + 50, this.whisk.getTop() + 50, this.whisk.getRight() - 50, this.whisk.getBottom() - 50);
+        RectF oval = new RectF(this.whisk.getLeft() + 20, this.whisk.getTop() + 20, this.whisk.getRight() - 20, this.whisk.getBottom() - 20);
         path.addArc(oval, 0, 360);
 
         // Create an ObjectAnimator for rotation around the path
-        ObjectAnimator animator = ObjectAnimator.ofFloat(this.whisk, View.X, View.Y, path);
-        animator.setDuration(2000); // Set the duration of the animation
-        animator.setRepeatCount(ObjectAnimator.INFINITE); // Set it to repeat indefinitely
+        ObjectAnimator animator = ObjectAnimator.ofFloat(whisk, whisk.X, whisk.Y, path);
+        animator.setDuration(250); // Set the duration of the animation
+        animator.setRepeatCount(1); // Set it to repeat indefinitely
         animator.setRepeatMode(ObjectAnimator.RESTART); // Restart the animation when it finishes
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
@@ -81,13 +84,9 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
             }
         });
         animator.start();
+        whiskcounter++;
     }
-    private void setupWhiskClick() {
-        whisk.setOnClickListener(view -> {
-            Toast.makeText(WhiskBatter.this, "The batter is being stirred", Toast.LENGTH_SHORT).show();
-            animateWhisk(whisk);
-        });
-    }
+
 
     private void setupGoBackButton() {
         goback.setOnClickListener(new View.OnClickListener() {
@@ -106,7 +105,10 @@ public class WhiskBatter extends AppCompatActivity implements OurApplicationsGlo
 
     @Override
     public void onMessageReceived(String message) {
-
+        animateWhisk();
+        if (whiskcounter == 11) {
+            batterFinished();
+        }
     }
 
     @Override
