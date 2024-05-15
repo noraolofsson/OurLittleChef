@@ -63,7 +63,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
 
         setupGoBackButton();
         setupInstructionIcon();
-        //setupWhiskClick();
+        setupWhiskClick();
 
         }
 
