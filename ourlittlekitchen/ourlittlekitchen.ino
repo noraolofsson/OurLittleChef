@@ -45,10 +45,10 @@
 // char ssid[] = SECRET_SSID;    // your network SSID (name)
 // char pass[] = SECRET_PASS;
 // När detta fungerar så kan vi ta bort raderna nedan
-char ssid[] = "VR-Lab";     // your network SSID (name)
-char pass[] = "wifivrlab1"; // your network password (use for WPA, or use as key for WEP)
-// char ssid[] = "Filips iPhone (2)";     // your network SSID (name)
-// char pass[] = "loggainnu"; // your network password (use for WPA, or use as key for WEP)
+// char ssid[] = "VR-Lab";     // your network SSID (name)
+// char pass[] = "wifivrlab1"; // your network password (use for WPA, or use as key for WEP)
+char ssid[] = "Filips iPhone (2)";     // your network SSID (name)
+char pass[] = "loggainnu"; // your network password (use for WPA, or use as key for WEP)
 
 // To connect with SSL/TLS:
 // 1) Change WiFiClient to WiFiSSLClient.
@@ -59,12 +59,12 @@ char pass[] = "wifivrlab1"; // your network password (use for WPA, or use as key
 WiFiClient wifiClient;
 MqttClient mqttClient(wifiClient);
 
-const char broker[] = "broker.hivemq.com";
-//const char broker[] = "broker.emqx.io";
+// const char broker[] = "broker.hivemq.com";
+const char broker[] = "broker.emqx.io";
 int port = 1883;
 const char willTopic[] = "arduino/will";
-const char inTopic[] = "lokiAn";
-const char outTopic[] = "lokiAr";
+const char inTopic[] = "lokiAndroid";
+const char outTopic[] = "lokiArduino";
 
 const long interval = 10000;
 unsigned long previousMillis = 0;
@@ -96,7 +96,7 @@ void setup(){
 }
 
 bool retained = false;
-int qos = 1;
+int qos = 0;
 bool dup = false;
 
 String payload;

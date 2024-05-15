@@ -21,13 +21,13 @@ public class OurApplicationsGlobalState extends Application {
 
     // MQTT
     // notera att det som används på mqtt brokern är broker.hivemq.com 8884
-    // final String MQTT_HOST = "tcp://broker.emqx.io:1883";
-    final String MQTT_HOST = "tcp://mqtt-dashboard.com:1883";
+    final String MQTT_HOST = "tcp://broker.emqx.io:1883";
+    //final String MQTT_HOST = "tcp://mqtt-dashboard.com:1883";
     private static final String CLIENT_ID = "OurLittleChef";
     private MqttAndroidClient androidMqttClient;
     private IMqttToken token;
-    final String sub_topic = "lokiAr";
-    final String pub_topic = "lokiAn";
+    final String sub_topic = "lokiArduino";
+    final String pub_topic = "lokiAndroid";
 
     // Define interface for message received callback
     public interface MessageReceivedListener {
@@ -149,7 +149,7 @@ public class OurApplicationsGlobalState extends Application {
     public void publish(String topic, String payload, int qos) {
         try {
             MqttMessage mqttMessage = new MqttMessage(payload.getBytes());
-            androidMqttClient.publish(topic, payload.getBytes(), qos, true);
+            androidMqttClient.publish(topic, payload.getBytes(), qos, false);
             Log.d("mqtt", "sent:" + mqttMessage);
 
         } catch (MqttException e) {
