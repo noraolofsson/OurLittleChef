@@ -88,18 +88,18 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         // Setting up callbacks
         setupBatterIcon();
         setupGoBackButton();
-        setupSpatelClick();
+        //setupSpatelClick();
 
         globalState.setMessageReceivedListener(this);
     }
 
-    private void setupSpatelClick() {
+    /*private void setupSpatelClick() {
         spatel.setOnClickListener(view -> {
             if(pancakeStage != 0) {
                 startCooking(imageDisplay);
             }
         });
-    }
+    }*/
 
     private void addBatter(){
         Log.d("mqtt", "addBatter runs");
@@ -159,11 +159,12 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             @Override
             public void onClick(View v) {
                 videoView.setVisibility(View.VISIBLE);
-                int instructionVideo = R.raw.fryinstructions;
+                int instructionVideo = R.raw.batter_instructions;
                 String videoPath = "android.resource://" + getPackageName() + "/" + instructionVideo;
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
+                addBatter();
             }
         });
 
