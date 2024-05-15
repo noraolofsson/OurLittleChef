@@ -7,18 +7,30 @@ import android.view.View;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 public class MainActivity extends AppCompatActivity {
-    private ImageView logo;
     private MediaPlayer mediaPlayer;
+    private ConstraintLayout constraintLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        logo = findViewById(R.id.logo);
-        mediaPlayer = mediaPlayer.create(this, R.raw.homepage);
+        mediaPlayer = MediaPlayer.create(this, R.raw.homepage);
         mediaPlayer.start();
+        constraintLayout = findViewById(R.id.constraintLayout);
+        setUpStopPlayingSoundOnCLick();
+    }
+
+    private void setUpStopPlayingSoundOnCLick() {
+        constraintLayout.setOnClickListener(view -> {
+            if (mediaPlayer.isPlaying()) {
+                mediaPlayer.pause();
+            } else {
+                mediaPlayer.start();
+            }
+        });
     }
 
     public void launchGame(View view) {

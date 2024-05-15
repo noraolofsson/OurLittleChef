@@ -150,7 +150,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
     @Override
     public void onMessageReceived(String message) {
             animateWhisk();
-            if (whiskcounter == 6) {
+            if (whiskcounter == 10) {
                 batterFinished();
         }
     }
