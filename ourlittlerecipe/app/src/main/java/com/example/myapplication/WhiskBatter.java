@@ -32,6 +32,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
     private ConstraintLayout backgroundLayout;
 
     private VideoView videoView;
+    private MediaPlayer mediaPlayer;
 
     //Other
     private int whiskcounter;
@@ -59,6 +60,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
         //imageDisplay = findViewById(R.id.whisk);
         videoView = findViewById(R.id.videoView);
         videoView.setVisibility(View.INVISIBLE);
+        mediaPlayer = mediaPlayer.create(this, R.raw.swoosh_trimmed);
 
         setupGoBackButton();
         setupInstructionIcon();
@@ -94,6 +96,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
         bowl.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                mediaPlayer.start();
                 animateWhisk();
                 if (whiskcounter == 5) {
                         batterFinished();
