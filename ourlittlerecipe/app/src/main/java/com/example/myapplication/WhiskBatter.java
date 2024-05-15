@@ -73,7 +73,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
             @Override
             public void onClick(View v) {
                 videoView.setVisibility(View.VISIBLE);
-                String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.batter_instructions;
+                String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.whiskinstructions;
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
