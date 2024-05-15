@@ -37,11 +37,10 @@
         app:layout_constraintVertical_bias="1.0" />
 
     <ImageView
-        android:id="@+id/soundicon"
+        android:id="@+id/question_mark_icon"
         android:layout_width="97dp"
         android:layout_height="96dp"
-        android:layout_centerInParent="true"
-        android:src="@mipmap/soundicon_foreground"
+        android:src="@mipmap/question_mark_icon"
         app:layout_constraintBottom_toTopOf="@+id/stekpanna"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

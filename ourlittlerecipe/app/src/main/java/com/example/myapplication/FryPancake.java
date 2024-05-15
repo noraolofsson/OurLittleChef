@@ -1,7 +1,5 @@
 package com.example.myapplication;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
@@ -26,7 +24,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     // Clickables
     private Button goback;
-    private ImageView soundicon;
+    private ImageView questionMarkIcon;
 
     // Timer
     private CountDownTimer countdownTimer;
@@ -63,7 +61,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         // Assigning up a lot of variables
         // Views
         goback = findViewById(R.id.goback);
-        soundicon = findViewById(R.id.soundicon);
+        questionMarkIcon = findViewById(R.id.question_mark_icon);
         pieCountdownView = findViewById(R.id.pieView);
         layout = findViewById(R.id.rootLayout);
         spatel = findViewById(R.id.spatel);
@@ -146,7 +144,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     }
 
     private void setupSoundIcon() {
-        soundicon.setOnClickListener(new View.OnClickListener() {
+        questionMarkIcon.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 videoView.setVisibility(View.VISIBLE);
