@@ -88,12 +88,12 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         // Setting up callbacks
         setupBatterIcon();
         setupGoBackButton();
-        setupSpatelClick();
+        //setupSpatelClick();
 
         globalState.setMessageReceivedListener(this);
     }
 
-    private void setupSpatelClick() {
+    /*private void setupSpatelClick() {
         spatel.setOnClickListener(view -> {
             if(!batterAdded) {
                 addBatter();
@@ -101,7 +101,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 startCooking(imageDisplay);
             }
         });
-    }
+    }*/
 
     private void addBatter(){
         Log.d("mqtt", "addBatter runs");

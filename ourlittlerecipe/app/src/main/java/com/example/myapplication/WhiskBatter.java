@@ -61,7 +61,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
 
         setupGoBackButton();
         setupInstructionIcon();
-        setupWhiskClick();
+        //setupWhiskClick();
 
         }
 
@@ -90,7 +90,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
         });
     }
 
-    private void setupWhiskClick() {
+    /*private void setupWhiskClick() {
         bowl.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -101,7 +101,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
                 }
             }
         });
-    }
+    }*/
 
 
     private void animateWhisk() {
