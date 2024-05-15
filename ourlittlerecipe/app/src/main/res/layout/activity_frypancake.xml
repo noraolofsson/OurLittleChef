@@ -44,7 +44,7 @@
         android:src="@mipmap/soundicon_foreground"
         app:layout_constraintBottom_toTopOf="@+id/stekpanna"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/startCookingButton"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
@@ -57,7 +57,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/startCookingButton" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/stekpanna"
@@ -107,22 +107,16 @@
         app:layout_constraintBottom_toTopOf="@+id/spatel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.079"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/startCookingButton"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintStart_toStartOf="parent" />
 
-
-    <Button
-        android:id="@+id/startCookingButton"
-        android:layout_width="200dp"
-        android:layout_height="80dp"
-        android:layout_centerInParent="true"
-        android:backgroundTint="#93AC98"
-        android:text="Start Cooking"
-        app:layout_constraintBottom_toTopOf="@+id/stekpanna"
+    <VideoView
+        android:id="@+id/video_view"
+        android:layout_width="285dp"
+        android:layout_height="367dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.693" />
+        app:layout_constraintTop_toTopOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

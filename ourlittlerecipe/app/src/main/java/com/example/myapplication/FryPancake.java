@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.SoundPool;
+import android.net.Uri;
 import android.os.Bundle;
 
 import android.os.CountDownTimer;
@@ -14,6 +15,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Toast;
+import android.widget.VideoView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 
@@ -25,7 +27,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     // Clickables
     private Button goback;
     private ImageView soundicon;
-    private Button startCookingButton;
 
     // Timer
     private CountDownTimer countdownTimer;
@@ -43,6 +44,8 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     private ImageView imageDisplay;
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
+
+    private VideoView videoView;
 
     private boolean clicked;
 
@@ -64,8 +67,9 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         pieCountdownView = findViewById(R.id.pieView);
         layout = findViewById(R.id.rootLayout);
         spatel = findViewById(R.id.spatel);
-        startCookingButton = findViewById(R.id.startCookingButton);
         imageDisplay = findViewById(R.id.pale_pancake);
+        videoView = findViewById(R.id.video_view);
+        videoView.setVisibility(View.INVISIBLE);
         clicked = false;
 
         // Others
@@ -78,7 +82,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         // Setting up callbacks
         setupSoundIcon();
         setupGoBackButton();
-        setupStartCookingButton();
         setupSpatelClick();
 
         globalState.setMessageReceivedListener(this);
@@ -111,29 +114,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         }
     }
 
-    private void setupStartCookingButton() {
-        startCookingButton.setOnClickListener(new View.OnClickListener() {
-
-            @Override
-            public void onClick(View v) {
-                if (!clicked){
-                    // startCookingButton.setEnabled(true);
-                    pancakeStage = 1;
-                    imageDisplay.setVisibility(View.VISIBLE);
-                    imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
-                    float volume = (float) audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
-                            / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-                    soundPool.play(soundId, volume, volume, 1, 100, 1f);
-                    lastFlipTime = System.currentTimeMillis();
-                    // MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
-                    // mediaPlayer.start();
-                    clicked = true;
-                    startPieCountDown();
-                }
-            }
-
-        });
-    }
 
     private void startPieCountDown() {
         new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
@@ -169,13 +149,20 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         soundicon.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (mediaPlayer.isPlaying()) {
-                    mediaPlayer.pause();
-                    mediaPlayer.seekTo(0);
-                } else {
-                    mediaPlayer.start();
-                }
+                videoView.setVisibility(View.VISIBLE);
+                String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.batter_instructions;
+                Uri videoUri = Uri.parse(videoPath);
+                videoView.setVideoURI(videoUri);
+                videoView.start();
+                //videoView.setVisibility(View.INVISIBLE);
+            }
+        });
 
+        videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+            @Override
+            public void onCompletion(MediaPlayer mp) {
+                // Hide the VideoView when playback is complete
+                videoView.setVisibility(View.INVISIBLE);
             }
         });
     }
