@@ -159,11 +159,12 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             @Override
             public void onClick(View v) {
                 videoView.setVisibility(View.VISIBLE);
-                int instructionVideo = R.raw.fryinstructions;
+                int instructionVideo = R.raw.batter_instructions;
                 String videoPath = "android.resource://" + getPackageName() + "/" + instructionVideo;
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
+                addBatter();
             }
         });
 
