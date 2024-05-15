@@ -48,7 +48,7 @@ public class TheGame extends AppCompatActivity {
     }
 
     public void launchFryPancake(View view) {
-        globalState.publish(globalState.pub_topic,"fry game started");
+        globalState.publish(globalState.pub_topic,"add batter");
         Intent i = new Intent(this, FryPancake.class);
         startActivity(i);
     }

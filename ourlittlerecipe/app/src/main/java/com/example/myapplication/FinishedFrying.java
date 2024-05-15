@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 
-public class FinishedFrying extends AppCompatActivity {
+public class FinishedFrying extends OurActivities {
     private ImageView donePancake;
     private Button goback;
 

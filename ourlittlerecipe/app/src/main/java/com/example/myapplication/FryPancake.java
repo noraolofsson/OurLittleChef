@@ -44,7 +44,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
 
-    private boolean clicked = false;
+    private boolean clicked;
 
     // ???
     private ConstraintLayout layout;
@@ -66,6 +66,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         spatel = findViewById(R.id.spatel);
         startCookingButton = findViewById(R.id.startCookingButton);
         imageDisplay = findViewById(R.id.pale_pancake);
+        clicked = false;
 
         // Others
         mediaPlayer = MediaPlayer.create(this, R.raw.sound);
@@ -92,7 +93,9 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     }
 
     private void addBatter(){
+        Log.d("mqtt", "addBatter runs");
         if (!clicked){
+            Log.d("mqtt", "!clicked");
             // startCookingButton.setEnabled(true);
             pancakeStage = 1;
             imageDisplay.setVisibility(View.VISIBLE);
@@ -229,6 +232,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             Intent intent = new Intent(this, FinishedFrying.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
+            finish();
         }
     }
 
@@ -268,6 +272,8 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         Log.d("mqtt", "got a fry message");
         if (!clicked){
             addBatter();
+            Log.d("mqtt", "added batter");
+            globalState.publish(globalState.pub_topic, "fry game started", 1);
         } else {
             startCooking(imageDisplay);
         }

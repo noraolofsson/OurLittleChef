@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 
-public class FinishedWhisking extends AppCompatActivity {
+public class FinishedWhisking extends OurActivities {
     private ImageView doneWhisking;
     private Button goback;
 

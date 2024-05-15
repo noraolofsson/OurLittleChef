@@ -145,6 +145,18 @@ public class OurApplicationsGlobalState extends Application {
         }
     }
 
+
+    public void publish(String topic, String payload, int qos) {
+        try {
+            MqttMessage mqttMessage = new MqttMessage(payload.getBytes());
+            androidMqttClient.publish(topic, payload.getBytes(), qos, true);
+            Log.d("mqtt", "sent:" + mqttMessage);
+
+        } catch (MqttException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void disconnectFromMQTT() {
         try {
             androidMqttClient.disconnect();
