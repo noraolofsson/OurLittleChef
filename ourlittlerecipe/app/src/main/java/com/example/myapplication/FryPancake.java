@@ -1,6 +1,9 @@
 package com.example.myapplication;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.SoundPool;
@@ -24,7 +27,8 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     // Clickables
     private Button goback;
-    private ImageView questionMarkIcon;
+    private ImageView batterInstructionIcon;
+    private ImageView fryingInstructionIcon;
 
     // Timer
     private CountDownTimer countdownTimer;
@@ -37,6 +41,10 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     private AudioManager audioManager;
     int soundId;
 
+    // Drawables
+    private Drawable originalIcon;
+    private Drawable greyedOutIcon;
+
     // Pancake variables
     private ImageView spatel;
     private ImageView imageDisplay;
@@ -47,8 +55,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     private boolean batterAdded;
 
-    // ???
-    private ConstraintLayout layout;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,9 +68,10 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         // Assigning up a lot of variables
         // Views
         goback = findViewById(R.id.goback);
-        questionMarkIcon = findViewById(R.id.question_mark_icon);
+        batterInstructionIcon = findViewById(R.id.batter_instruction_icon);
+        fryingInstructionIcon = findViewById(R.id.frying_instruction_icon);
+        fryingInstructionIcon.setColorFilter(Color.GRAY, PorterDuff.Mode.SRC_IN);
         pieCountdownView = findViewById(R.id.pieView);
-        layout = findViewById(R.id.rootLayout);
         spatel = findViewById(R.id.spatel);
         imageDisplay = findViewById(R.id.pale_pancake);
         videoView = findViewById(R.id.video_view);
@@ -78,7 +86,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         pieCountdownView.setCurrentSlice(0);
 
         // Setting up callbacks
-        setupSoundIcon();
+        setupBatterIcon();
         setupGoBackButton();
         setupSpatelClick();
 
@@ -109,6 +117,9 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             // mediaPlayer.start();
             batterAdded = true;
             startPieCountDown();
+            batterInstructionIcon.setColorFilter(Color.GRAY, PorterDuff.Mode.SRC_IN);
+            fryingInstructionIcon.setColorFilter(null);
+            setupFryingIcon();
         }
     }
 
@@ -143,12 +154,12 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         });
     }
 
-    private void setupSoundIcon() {
-        questionMarkIcon.setOnClickListener(new View.OnClickListener() {
+    private void setupBatterIcon() {
+        batterInstructionIcon.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 videoView.setVisibility(View.VISIBLE);
-                int instructionVideo = batterAdded ? R.raw.batter_instructions : R.raw.frying_instructions;
+                int instructionVideo = R.raw.batter_instructions;
                 String videoPath = "android.resource://" + getPackageName() + "/" + instructionVideo;
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
@@ -164,6 +175,23 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 videoView.setVisibility(View.INVISIBLE);
             }
         });
+    }
+
+    private void setupFryingIcon() {
+        fryingInstructionIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                videoView.setVisibility(View.VISIBLE);
+                int instructionVideo = R.raw.frying_instructions;
+                String videoPath = "android.resource://" + getPackageName() + "/" + instructionVideo;
+                Uri videoUri = Uri.parse(videoPath);
+                videoView.setVideoURI(videoUri);
+                videoView.start();
+                //videoView.setVisibility(View.INVISIBLE);
+            }
+        });
+
+        batterInstructionIcon.setOnClickListener(null);
     }
 
     public void startCooking(ImageView imageDisplay) {
