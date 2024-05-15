@@ -127,7 +127,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
 
     private void startPieCountDown() {
-        new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
+        new CountDownTimer(9000, 1000) { // 10 seconds total, 1 second tick interval
             int count = 0;
 
             @Override
@@ -137,7 +137,8 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
             @Override
             public void onFinish() {
-                // Can leave empty (but the method must be declared)
+                pieCountdownView.setCurrentSlice(10);
+                checkPancakeDone();
             }
         }.start();
     }
@@ -216,22 +217,8 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             if (countdownTimer != null) {
                 countdownTimer.cancel();
             }
-            countdownTimer = new CountDownTimer(9000, 1000) { // 10 seconds total, 1 second tick interval
-                int count = 1;
-
-                @Override
-                public void onTick(long millisUntilFinished) {
-                    pieCountdownView.setCurrentSlice(count++);
-                }
-
-                @Override
-                public void onFinish() {
-                    pieCountdownView.setCurrentSlice(10);
-                    checkPancakeDone();
-                }
-            };
+            startPieCountDown();
             lastFlipTime = currentTime;
-            countdownTimer.start();
             animateSpatel(imageDisplay);
         }
     }
