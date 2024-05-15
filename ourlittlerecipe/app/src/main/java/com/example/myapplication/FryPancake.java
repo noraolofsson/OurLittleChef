@@ -98,9 +98,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             if(!batterAdded) {
                 addBatter();
             } else {
-                if(pancakeStage != 0) {
-                    startCooking(imageDisplay);
-                }
+                startCooking(imageDisplay);
             }
         });
     }
@@ -130,17 +128,16 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     private void startPieCountDown() {
         new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
-            int count = 1;
+            int count = 0;
 
             @Override
             public void onTick(long millisUntilFinished) {
-                pieCountdownView.setCurrentSlice(count++);
+                pieCountdownView.setCurrentSlice(++count);
             }
 
             @Override
             public void onFinish() {
-                pieCountdownView.setCurrentSlice(10); // Ensure the final slice is drawn
-                // You can also perform additional actions when the timer finishes
+                // Can leave empty (but the method must be declared)
             }
         }.start();
     }
@@ -202,7 +199,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     public void startCooking(ImageView imageDisplay) {
         long currentTime = System.currentTimeMillis();
-        if ((currentTime - lastFlipTime) < 10000) {
+        if ((currentTime - lastFlipTime) < 9000) {
 
             if (mediaPlayer2 == null || !mediaPlayer2.isPlaying()) {
                 mediaPlayer2 = MediaPlayer.create(FryPancake.this, R.raw.notready);
@@ -216,11 +213,10 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             }
             Toast.makeText(FryPancake.this, "The pancake is not ready to be flipped", Toast.LENGTH_SHORT).show();
         } else {
-
             if (countdownTimer != null) {
                 countdownTimer.cancel();
             }
-            countdownTimer = new CountDownTimer(10000, 1000) { // 10 seconds total, 1 second tick interval
+            countdownTimer = new CountDownTimer(9000, 1000) { // 10 seconds total, 1 second tick interval
                 int count = 1;
 
                 @Override
@@ -231,15 +227,12 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 @Override
                 public void onFinish() {
                     pieCountdownView.setCurrentSlice(10);
-
                     checkPancakeDone();
                 }
             };
-            if (batterAdded) {
-                countdownTimer.start();
-                animateSpatel(imageDisplay);
-                lastFlipTime = currentTime;
-            }
+            lastFlipTime = currentTime;
+            countdownTimer.start();
+            animateSpatel(imageDisplay);
         }
     }
 
