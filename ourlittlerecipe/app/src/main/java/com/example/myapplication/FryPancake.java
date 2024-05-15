@@ -45,7 +45,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     private VideoView videoView;
 
-    private boolean clicked;
+    private boolean batterAdded;
 
     // ???
     private ConstraintLayout layout;
@@ -68,7 +68,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         imageDisplay = findViewById(R.id.pale_pancake);
         videoView = findViewById(R.id.video_view);
         videoView.setVisibility(View.INVISIBLE);
-        clicked = false;
+        batterAdded = false;
 
         // Others
         mediaPlayer = MediaPlayer.create(this, R.raw.sound);
@@ -95,7 +95,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
     private void addBatter(){
         Log.d("mqtt", "addBatter runs");
-        if (!clicked){
+        if (!batterAdded){
             Log.d("mqtt", "!clicked");
             // startCookingButton.setEnabled(true);
             pancakeStage = 1;
@@ -107,7 +107,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             lastFlipTime = System.currentTimeMillis();
             // MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
             // mediaPlayer.start();
-            clicked = true;
+            batterAdded = true;
             startPieCountDown();
         }
     }
@@ -200,7 +200,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                     checkPancakeDone();
                 }
             };
-            if (clicked) {
+            if (batterAdded) {
                 countdownTimer.start();
                 animateSpatel(imageDisplay);
                 lastFlipTime = currentTime;
@@ -255,7 +255,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     @Override
     public void onMessageReceived(String message) {
         Log.d("mqtt", "got a fry message");
-        if (!clicked){
+        if (!batterAdded){
             addBatter();
             Log.d("mqtt", "added batter");
             globalState.publish(globalState.pub_topic, "fry game started", 1);
