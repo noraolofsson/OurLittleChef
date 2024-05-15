@@ -111,10 +111,17 @@ void loop(){
   // call poll() regularly to allow the library to receive MQTT messages and
   // send MQTT keep alives which avoids being disconnected by the broker
   mqttClient.poll();
+  if (!mqttClient.connected()){
+    connect_to_mqtt();
+    subscribe_to_topic();
+  }
+  
   // to avoid having delays in loop, we'll use the strategy from BlinkWithoutDelay
   // see: File -> Examples -> 02.Digital -> BlinkWithoutDelay for more infoy
 
   (*currentFunction)();
+
+  delay(20);
 
 }
 
@@ -175,7 +182,7 @@ void subscribe_to_topic(){
   // subscribe to a topic
   // the second parameter sets the QoS of the subscription,
   // the the library supports subscribing at QoS 0, 1, or 2
-  int subscribeQos = 1;
+  int subscribeQos = 0;
 
   mqttClient.subscribe(inTopic, subscribeQos);
 
@@ -201,9 +208,6 @@ void default_function(){
   // do nothing
 }
 void whisk_batter(){
-  if (!mqttClient.connected()){
-    connect_to_mqtt();
-  }
 
   int y = analogRead(Y_ACCS_WHISK);
   int x = analogRead(X_ACCS_WHISK);
@@ -240,9 +244,7 @@ void whisk_batter(){
     digitalWrite(LED_Y, LOW);
   }
 
-  Serial.println(ledSwapsInARow);
-
-  if (ledSwapsInARow > 8 && total < 1200 && total > 900){
+  if (ledSwapsInARow > 2 && total < 1200 && total > 900){
     payload = "circular movement";
     Serial.print("Sending message to topic: ");
     Serial.println(outTopic);
@@ -250,14 +252,13 @@ void whisk_batter(){
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
     mqttClient.println(payload);
     mqttClient.endMessage();
+    ledSwapsInARow = 0;
   }
 }
 
 void fry_pancake(){
   int x = analogRead(X_ACCS_FRY);
-  if (!mqttClient.connected()){
-    connect_to_mqtt();
-  }
+  
   // If x movement is detected
 
   if (x > 550){
@@ -292,6 +293,7 @@ void fry_pancake(){
     timestamp = millis();
   }
 
+
   
   if (count > 4){
     payload = "they do be cookin tho";
@@ -311,9 +313,6 @@ void add_batter(){
   int tiltState = 0;
   tiltState = digitalRead(FLIP);
 
-  if (!mqttClient.connected()){
-    connect_to_mqtt();
-  }
   if (tiltState == LOW) {
     payload = "they do be tilted tho";
     digitalWrite(LED_Y, HIGH);
@@ -323,10 +322,6 @@ void add_batter(){
     mqttClient.beginMessage(outTopic, payload.length(), retained, qos, dup);
     mqttClient.println(payload);
     mqttClient.endMessage();
-    count = 0;
-    timestamp = millis();
-    Serial.println("Time to fry!");
-    currentFunction = fry_pancake;
   }
   else{
     digitalWrite(LED_Y, LOW);
@@ -349,6 +344,12 @@ void onMqttMessage(int messageSize){
 
   }
   if (message == "fry game started"){
+    Serial.println(message);
+    count = 0;
+    timestamp = millis();
+    currentFunction = fry_pancake;
+  }
+  if (message == "add batter"){
     Serial.println(message);
     currentFunction = add_batter;
   }
