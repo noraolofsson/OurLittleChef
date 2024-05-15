@@ -52,7 +52,7 @@ public class TheGame extends AppCompatActivity {
 
     public void launchFryPancake(View view) {
         globalState.publish(globalState.pub_topic,"add batter");
-        mediaPlayer = mediaPlayer.create(this, R.raw.twinkle);
+        mediaPlayer = MediaPlayer.create(this, R.raw.twinkle);
         mediaPlayer.start();
         Intent i = new Intent(this, FryPancake.class);
         startActivity(i);
@@ -61,7 +61,7 @@ public class TheGame extends AppCompatActivity {
 
      public void launchWhiskBatter(View view) {
      globalState.publish(globalState.pub_topic,"whisk game started");
-     mediaPlayer = mediaPlayer.create(this, R.raw.sparkle);
+     mediaPlayer = MediaPlayer.create(this, R.raw.sparkle);
      mediaPlayer.start();
      Intent i = new Intent(this, WhiskBatter.class);
      startActivity(i);

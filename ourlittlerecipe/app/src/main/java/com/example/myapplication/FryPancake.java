@@ -164,9 +164,10 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
-                //videoView.setVisibility(View.INVISIBLE);
             }
         });
+
+        videoView.setOnClickListener(view -> videoView.setVisibility(View.INVISIBLE));
 
         videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override
@@ -187,9 +188,10 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
-                //videoView.setVisibility(View.INVISIBLE);
             }
         });
+
+        videoView.setOnClickListener(view -> videoView.setVisibility(View.INVISIBLE));
 
         batterInstructionIcon.setOnClickListener(null);
     }

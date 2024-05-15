@@ -63,7 +63,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
 
         setupGoBackButton();
         setupInstructionIcon();
-        setupWhiskClick();
+        //setupWhiskClick();
 
         }
 
@@ -81,6 +81,8 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
 
         });
 
+        videoView.setOnClickListener(view -> videoView.setVisibility(View.INVISIBLE));
+
         videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override
             public void onCompletion(MediaPlayer mp) {
@@ -96,7 +98,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
             public void onClick(View v) {
                 mediaPlayer.start();
                 animateWhisk();
-                if (whiskcounter == 5) {
+                if (whiskcounter > 5) {
                         batterFinished();
                 }
             }
