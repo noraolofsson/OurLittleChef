@@ -36,7 +36,6 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
 
     //Other
     private int whiskcounter;
-    private boolean startedCooking;
 
 
 
@@ -78,7 +77,6 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
-                //videoView.setVisibility(View.INVISIBLE);
             }
 
         });
