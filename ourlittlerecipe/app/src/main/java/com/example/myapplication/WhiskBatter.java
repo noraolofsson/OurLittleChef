@@ -4,12 +4,15 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.content.Intent;
+import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.graphics.Path;
+import android.widget.VideoView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -23,10 +26,12 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
     // Clickables
     private Button goback;
 
-    private Button startCookingButton;
+    private ImageView instructionIcon;
     private ImageView whisk;
     private ImageView bowl;
     private ConstraintLayout backgroundLayout;
+
+    private VideoView videoView;
 
     //Other
     private int whiskcounter;
@@ -48,30 +53,40 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
         goback = findViewById(R.id.goback);
         bowl = findViewById(R.id.whiskbatter);
         whisk = findViewById(R.id.whisk);
-        whisk.setVisibility(View.INVISIBLE);
         backgroundLayout = findViewById(R.id.background);
         whiskcounter = 0;
-        startCookingButton = findViewById(R.id.startCookingButton);
+        instructionIcon = findViewById(R.id.instruction_icon);
         //imageDisplay = findViewById(R.id.whisk);
+        videoView = findViewById(R.id.videoView);
+        videoView.setVisibility(View.INVISIBLE);
 
         setupGoBackButton();
-        setupStartCookingButton();
-        //setupWhiskClick();
+        setupInstructionIcon();
+        setupWhiskClick();
 
         }
 
-    private void setupStartCookingButton() {
-        startCookingButton.setOnClickListener(new View.OnClickListener() {
+    private void setupInstructionIcon() {
+        instructionIcon.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View v) {
-                if (!startedCooking) {
-                    startedCooking = true;
-                    whisk.setVisibility(View.VISIBLE);
-                    setupWhiskClick();
-                }
+                videoView.setVisibility(View.VISIBLE);
+                String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.batter_instructions;
+                Uri videoUri = Uri.parse(videoPath);
+                videoView.setVideoURI(videoUri);
+                videoView.start();
+                //videoView.setVisibility(View.INVISIBLE);
             }
 
+        });
+
+        videoView.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+            @Override
+            public void onCompletion(MediaPlayer mp) {
+                // Hide the VideoView when playback is complete
+                videoView.setVisibility(View.INVISIBLE);
+            }
         });
     }
 
