@@ -164,7 +164,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 Uri videoUri = Uri.parse(videoPath);
                 videoView.setVideoURI(videoUri);
                 videoView.start();
-                addBatter();
             }
         });
 
