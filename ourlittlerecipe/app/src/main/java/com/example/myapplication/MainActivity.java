@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void launchGame(View view) {
+        mediaPlayer.stop();
         Intent i = new Intent(this, TheGame.class);
         startActivity(i);
     }

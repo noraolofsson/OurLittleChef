@@ -38,6 +38,7 @@ public class FinishedWhisking extends OurActivities {
 
     @Override
     public void onBackPressed() {
+        mediaPlayer.stop();
         // Create an intent to navigate back to the landing screen (MainActivity)
         Intent intent = new Intent(this, MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
