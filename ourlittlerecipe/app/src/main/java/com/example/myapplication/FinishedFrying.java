@@ -4,6 +4,7 @@ import static android.system.Os.connect;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,6 +14,8 @@ public class FinishedFrying extends OurActivities {
     private ImageView donePancake;
     private Button goback;
 
+    private MediaPlayer mediaPlayer;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,6 +24,9 @@ public class FinishedFrying extends OurActivities {
         imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
 
         goback = findViewById(R.id.goback);
+
+        mediaPlayer = mediaPlayer.create(this, R.raw.finished);
+        mediaPlayer.start();
 
         goback.setOnClickListener(new View.OnClickListener() {
             @Override
