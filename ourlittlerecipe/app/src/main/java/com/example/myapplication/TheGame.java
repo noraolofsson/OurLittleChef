@@ -67,5 +67,9 @@ public class TheGame extends AppCompatActivity {
      startActivity(i);
      }
 
-
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mediaPlayer.release();
+    }
 }

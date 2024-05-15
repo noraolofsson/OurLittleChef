@@ -38,6 +38,12 @@ public class MainActivity extends AppCompatActivity {
         Intent i = new Intent(this, TheGame.class);
         startActivity(i);
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mediaPlayer.release();
+    }
 }
 
 

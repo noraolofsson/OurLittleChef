@@ -12,7 +12,6 @@ import android.widget.Button;
 import android.widget.ImageView;
 
 public class FinishedWhisking extends OurActivities {
-    private ImageView doneWhisking;
     private Button goback;
 
     private MediaPlayer mediaPlayer;
@@ -47,4 +46,9 @@ public class FinishedWhisking extends OurActivities {
         finish();
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mediaPlayer.release();
+    }
 }

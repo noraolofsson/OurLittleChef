@@ -107,7 +107,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         Log.d("mqtt", "addBatter runs");
         if (!batterAdded){
             Log.d("mqtt", "!clicked");
-            // startCookingButton.setEnabled(true);
             pancakeStage = 1;
             imageDisplay.setVisibility(View.VISIBLE);
             imageDisplay.setImageResource(R.mipmap.pale_pancake_foreground);
@@ -115,8 +114,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                     / audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
             soundPool.play(soundId, volume, volume, 1, 100, 1f);
             lastFlipTime = System.currentTimeMillis();
-            // MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.cookingsound);
-            // mediaPlayer.start();
             batterAdded = true;
             startPieCountDown();
             batterInstructionIcon.setColorFilter(Color.GRAY, PorterDuff.Mode.SRC_IN);
@@ -127,7 +124,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
 
 
     private void startPieCountDown() {
-        new CountDownTimer(9000, 1000) { // 10 seconds total, 1 second tick interval
+        countdownTimer = new CountDownTimer(9000, 1000) { // 10 seconds total, 1 second tick interval
             int count = 0;
 
             @Override
@@ -282,6 +279,9 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     @Override
     protected void onDestroy() {
         //globalState.disconnectFromMQTT(); //this is ran when the whole app is terminated instead (check ourappglobstate)
+        if (countdownTimer != null) {
+            countdownTimer.cancel();
+        }
         super.onDestroy();
         soundPool.release();
     }

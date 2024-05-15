@@ -47,4 +47,9 @@ public class FinishedFrying extends OurActivities {
         finish();
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mediaPlayer.release();
+    }
 }

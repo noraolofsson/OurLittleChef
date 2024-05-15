@@ -29,7 +29,6 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
     private ImageView instructionIcon;
     private ImageView whisk;
     private ImageView bowl;
-    private ConstraintLayout backgroundLayout;
 
     private VideoView videoView;
     private MediaPlayer mediaPlayer;
@@ -53,7 +52,6 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
         goback = findViewById(R.id.goback);
         bowl = findViewById(R.id.whiskbatter);
         whisk = findViewById(R.id.whisk);
-        backgroundLayout = findViewById(R.id.background);
         whiskcounter = 0;
         instructionIcon = findViewById(R.id.instruction_icon);
         //imageDisplay = findViewById(R.id.whisk);
@@ -161,7 +159,7 @@ public class WhiskBatter extends OurActivities implements OurApplicationsGlobalS
     protected void onDestroy() {
         //disconnectFromMQTT(); //decided to run this when whole app is terminated
         super.onDestroy();
-        //soundPool.release();
+        mediaPlayer.release();
     }
 
 }
