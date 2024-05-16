@@ -18,8 +18,6 @@ import android.widget.ImageView;
 import android.widget.Toast;
 import android.widget.VideoView;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
-
 public class FryPancake extends OurActivities implements OurApplicationsGlobalState.MessageReceivedListener {
 
     //Global State
@@ -46,7 +44,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
     private Drawable greyedOutIcon;
 
     // Pancake variables
-    private ImageView spatel;
+    private ImageView spatula;
     private ImageView imageDisplay;
     private int pancakeStage = 0;
     private long lastFlipTime = 0;
@@ -72,7 +70,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         fryingInstructionIcon = findViewById(R.id.frying_instruction_icon);
         fryingInstructionIcon.setColorFilter(Color.GRAY, PorterDuff.Mode.SRC_IN);
         pieCountdownView = findViewById(R.id.pieView);
-        spatel = findViewById(R.id.spatel);
+        spatula = findViewById(R.id.spatel);
         imageDisplay = findViewById(R.id.pale_pancake);
         videoView = findViewById(R.id.video_view);
         videoView.setVisibility(View.INVISIBLE);
@@ -88,13 +86,13 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         // Setting up callbacks
         setupBatterIcon();
         setupGoBackButton();
-        setupSpatelClick();
+        setupSpatulaClick();
 
         globalState.setMessageReceivedListener(this);
     }
 
-    private void setupSpatelClick() {
-        spatel.setOnClickListener(view -> {
+    private void setupSpatulaClick() {
+        spatula.setOnClickListener(view -> {
             if(!batterAdded) {
                 addBatter();
             } else {
@@ -135,7 +133,6 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             @Override
             public void onFinish() {
                 pieCountdownView.setCurrentSlice(10);
-                checkPancakeDone();
             }
         }.start();
     }
@@ -214,14 +211,17 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
             if (countdownTimer != null) {
                 countdownTimer.cancel();
             }
-            startPieCountDown();
+            updatePancakeStage(imageDisplay);
+            if (pancakeStage < 4) {
+                startPieCountDown();
+            }
             lastFlipTime = currentTime;
-            animateSpatel(imageDisplay);
+            animateSpatula(imageDisplay);
         }
     }
 
     private void checkPancakeDone() {
-        if (pancakeStage >= 3) {
+        if (pancakeStage >= 4) {
             Toast.makeText(FryPancake.this, "The pancake is done!", Toast.LENGTH_SHORT).show();
             soundPool.stop(soundId);
             mediaPlayer.stop();
@@ -233,18 +233,18 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
         }
     }
 
-    private void animateSpatel(ImageView imageDisplay) {
+    private void animateSpatula(ImageView imageDisplay) {
         float moveDistance = 200f;
-        spatel.animate()
+        spatula.animate()
                 .translationYBy(-moveDistance)
                 .setDuration(500)
-                .withEndAction(() -> spatel.animate()
+                .withEndAction(() -> spatula.animate()
                         .translationYBy(moveDistance)
                         .setDuration(500)
                         .withEndAction(new Runnable() {
                             @Override
                             public void run() {
-                                updatePancakeStage(imageDisplay);
+                                checkPancakeDone();
                             }
                         }).start())
                 .start();
@@ -259,9 +259,7 @@ public class FryPancake extends OurActivities implements OurApplicationsGlobalSt
                 imageDisplay.setImageResource(R.mipmap.done_pancake_foreground);
                 break;
         }
-        if (pancakeStage < 3) {
             pancakeStage++;
-        }
     }
 
     @Override
